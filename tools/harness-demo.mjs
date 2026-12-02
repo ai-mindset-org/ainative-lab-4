@@ -176,7 +176,7 @@ async function agentsPhase(P, Q) {
   // ingest: LMS transcript through the MCP server, or the scripted source
   const hasLms = !!process.env.AIM_LMS_TOKEN;
   lane('ingest', { status: 'running', target: 'sources/', note: hasLms ? 'LMS MCP' : 'нет AIM_LMS_TOKEN – заготовка' });
-  say(hasLms ? 'загрузчик тянет транскрипт занятия Кумара из LMS по MCP' : 'AIM_LMS_TOKEN не задан: загрузчик кладёт заготовку источника');
+  say(hasLms ? 'сборщик тянет транскрипт занятия Кумара из LMS по MCP' : 'AIM_LMS_TOKEN не задан: сборщик кладёт заготовку источника');
   const ingestOk = hasLms && await runClaude('ingest', 'По скиллу lms-ingest забери из LMS транскрипт сессии marketing-w1-practice (имена скрыты по умолчанию) и сохрани в sources/ по правилу {rule} naming: сжатый конспект 60–120 строк с таймкодами и полем source. Больше ничего не делай.');
   if (!ingestOk) scripted(['sources/'], both);
   lane('ingest', { status: 'done', target: null });

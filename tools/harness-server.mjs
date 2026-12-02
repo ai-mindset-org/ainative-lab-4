@@ -203,7 +203,7 @@ function changedByRun(run) {
   return [...out];
 }
 const skillOfPrompt = (p) => (/скилл[уа]?\s+([a-z][\w-]+)/i.exec(p) || /\{skill\}\s+([a-z][\w-]+)/.exec(p) || [])[1] || '';
-const ROLE_TITLES = { ingest: 'загрузчик', researcher: 'исследователь', extractor: 'экстрактор', writer: 'автор', designer: 'дизайнер', critic: 'критик' };
+const ROLE_TITLES = { ingest: 'сборщик', researcher: 'исследователь', extractor: 'экстрактор', writer: 'автор', designer: 'дизайнер', critic: 'критик' };
 function taskLabel(run) {
   const bits = [ROLE_TITLES[run.role], run.skill].filter(Boolean);
   return bits.length ? bits.join(' · ') : run.prompt.replace(/\s+/g, ' ').slice(0, 60);

@@ -84,7 +84,7 @@
   // lanes come from kit/manifest.json (scenario.lanes); these four are the AIN4 example, used before the scenario loads
   let LANE_ORDER = ['loader', 'reconciler', 'author', 'critic'];
   let LANE_META = {
-    loader: { title: 'загрузчик', skill: 'collect-inputs' }, reconciler: { title: 'сверщик', skill: 'reconcile' },
+    loader: { title: 'сборщик', skill: 'collect-inputs' }, reconciler: { title: 'сверщик', skill: 'reconcile' },
     author: { title: 'автор', skill: 'report-draft' }, critic: { title: 'критик', skill: 'report-critic' },
   };
   const ONTO = [['process', 'процесс'], ['person', 'люди'], ['project', 'проекты'], ['decision', 'решения'], ['meeting', 'встречи'], ['note', 'заметки'], ['source', 'сырьё']];

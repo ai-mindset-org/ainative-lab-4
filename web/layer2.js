@@ -35,7 +35,7 @@
   ];
   // the lanes of the example: four agents and one human · what it does · what happens without it
   const LANES = [
-    { k: 'loader', name: 'загрузчик', kind: 'агент', skill: 'collect-inputs', map: 'входы недели → raw/', out: 'PM снова собирает входы руками: 30 минут каждую неделю (оценка)' },
+    { k: 'loader', name: 'сборщик', kind: 'агент', skill: 'collect-inputs', map: 'входы недели → raw/', out: 'PM снова собирает входы руками: 30 минут каждую неделю (оценка)' },
     { k: 'reconciler', name: 'сверщик', kind: 'агент', skill: 'reconcile', map: 'сверка с целью и прошлыми решениями → список конфликтов', out: 'неподтверждённый факт доходит до CEO: 2–3 раза в месяц (оценка)' },
     { k: 'author', name: 'автор', kind: 'агент', skill: 'report-draft', map: 'черновик: три цифры, риски и решение для CEO → drafts/', out: 'владелец процесса пишет письмо сам с нуля' },
     { k: 'critic', name: 'критик', kind: 'агент', skill: 'report-critic', map: 'рубрика и счёт до человека → evals/', out: 'автор сам принимает свою работу' },
