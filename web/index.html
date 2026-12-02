@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="ru">
+<head><meta name="harness-surface" content="public">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIN4 Harness</title>
+<meta name="description" content="Харнес лабы AI Native 4 от AI Mindset: как по пяти стадиям Степана Гершуни вокруг одного процесса компании вырастает рабочая папка: открыта первая: задача, источник, первый запуск, карточка и карта процесса; дальше правила и гейты, скиллы и полосы агентов, замер «было, план, факт». Пример – еженедельный отчёт по продажам из 1С для собственника.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AI Mindset">
+<meta property="og:title" content="AI Mindset · AI Native · харнес лабы">
+<meta property="og:description" content="Харнес лабы AI Native 4 от AI Mindset: как по пяти стадиям Степана Гершуни вокруг одного процесса компании вырастает рабочая папка: открыта первая: задача, источник, первый запуск, карточка и карта процесса; дальше правила и гейты, скиллы и полосы агентов, замер «было, план, факт». Пример – еженедельный отчёт по продажам из 1С для собственника.">
+<meta property="og:image" content="https://ain4-harness.lab.aimindset.org/og.png?v=20261130">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI Mindset. AI Native, харнес лабы: воксельный конвейер, где голубые задачи уходят агенту, белые – человеку на проверку">
+<link rel="canonical" href="https://ain4-harness.lab.aimindset.org/">
+<meta property="og:url" content="https://ain4-harness.lab.aimindset.org/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI Mindset · AI Native · харнес лабы">
+<meta name="twitter:description" content="Харнес лабы AI Native 4 от AI Mindset: как по пяти стадиям Степана Гершуни вокруг одного процесса компании вырастает рабочая папка: открыта первая: задача, источник, первый запуск, карточка и карта процесса; дальше правила и гейты, скиллы и полосы агентов, замер «было, план, факт». Пример – еженедельный отчёт по продажам из 1С для собственника.">
+<meta name="twitter:image" content="https://ain4-harness.lab.aimindset.org/og.png?v=20261130">
+<meta name="twitter:image:alt" content="AI Mindset. AI Native, харнес лабы: воксельный конвейер, где голубые задачи уходят агенту, белые – человеку на проверку">
+<link rel="icon" href="assets/aim-logo.png">
+<script>try{if(localStorage.getItem('ain4-theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
+<link rel="stylesheet" href="styles.css">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; frame-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'"></head>
+<body>
+<header id="hd">
+  <img class="logo" src="assets/aim-logo.png" alt="AI Mindset">
+  <div class="brand">
+    <h1>харнес · <span>AI Native 4</span></h1>
+    <p>пять стадий Степана · история по шагам · один процесс компании</p>
+  </div>
+  <div class="navs">
+    <button id="searchBtn" class="search" title="поиск по файлам и фазам · ⌘K">⌕ поиск <kbd>⌘K</kbd></button>
+    <nav class="modes" aria-label="режим"><button data-mode="replay" title="Demo: рост папки процесса по стадиям, открыта стадия 1">Demo</button><button data-mode="live" title="Local – локальное хранение: папка на этом компьютере, в браузере или через bin/open.sh">Local</button></nav>
+    <button id="anketaLink" type="button" class="anketa" title="анкета компании «Кедр» справа">Кедр · анкета</button><a class="pagelink" href="https://ai-native.aimindset.org/" target="_blank" rel="noopener" title="сайт лабы AI Native">AI Native ↗</a><button id="themeBtn" type="button" class="theme" aria-pressed="false">◐ светлая</button><button id="soundBtn" type="button" class="snd" aria-pressed="true" title="звук · M" aria-label="звук">🔈</button><button id="fullBtn" type="button" class="fullb" aria-pressed="false" title="на весь экран без меню · F" aria-label="на весь экран">⤢</button><button id="helpBtn" type="button" class="helpb" title="шорткаты · ?" aria-label="шорткаты">?</button><nav class="pages" aria-label="страницы"><a class="pagelink" href="guide.html" title="Guide: история, пять стадий, где открывается, нейминг">Guide</a><a class="pagelink" href="access.html" title="About: что это, слои, онтология, имена">About</a></nav>
+  </div>
+  <div class="clock"><b id="phaseLabel">00 · пустая папка</b><span id="clock">00:00</span></div>
+</header>
+<nav id="stages" aria-label="пять стадий AI-native компании по Степану Гершуни"></nav>
+
+<main id="grid">
+  <section id="colL" class="panel">
+    <h2 class="fold-h" data-fold="tree"><span>01 · папка</span><em id="fileCount">0</em></h2>
+    <div id="folderBar" class="liveonly"><div class="fb-path" id="fbPath">–</div><div class="fb-git" id="fbGit">git: –</div><div class="fb-act"><button id="openVault" class="srvonly" title="открыть всю папку в Obsidian">Obsidian ↗</button><button id="openFinder" class="srvonly" title="показать папку в Finder">Finder ↗</button><button id="newFileBtn" class="editonly" title="создать файл в папке">+ файл</button><button id="forkBtn" class="srvonly" title="копия папки с историей: пробовать без риска">форк</button><button id="pickAgain" class="fsaonly" title="выбрать другую папку">другая папка</button></div><form id="newFile" hidden><input id="nfPath" placeholder="people/{person} имя.md" autocomplete="off"><button type="submit">создать</button></form><div id="forkBox" hidden></div></div>
+    <div id="tree" class="scroll"></div>
+    <h2 class="sub fold-h" data-fold="commits"><span>02 · коммиты</span><em id="commitCount">0</em></h2>
+    <ol id="commits"></ol>
+  </section>
+
+  <section id="colC" class="panel">
+    <div class="gh">
+      <h2><span>03 · граф процесса <small id="stageTag">· стадия 1 · личные инструменты</small></span><a id="l2link" class="l2-link" href="?layer=2" title="предпросмотр стадии 2">стадия 2 →</a> <a id="l3link" class="l2-link" href="?layer=3" title="слой 3: эффект – было, план, факт">слой 3 →</a></h2>
+      <div id="legend"></div>
+    </div>
+    <div id="stage">
+      <svg id="graph" role="img" aria-label="граф харнеса процесса"></svg>
+      <button type="button" id="zPrev" class="zone zl" title="шаг назад · ←" aria-label="шаг назад"><span>‹ назад</span></button><button type="button" id="zNext" class="zone zr" title="компания дальше · →" aria-label="следующая фаза: компания достраивается"><span>дальше ›</span></button>
+      <div id="story" hidden aria-live="polite"></div>
+      <div id="phaseCard" hidden aria-live="polite"></div>
+      <div id="empty">пустая папка<br><small>git init · 0 файлов</small></div>
+      <div id="liveHint" hidden></div>
+      <div id="connect" hidden>
+        <div class="cn-hd"><span>Local · твоя папка на графе</span><span class="cap" id="cnWhy">файлы остаются на твоём компьютере: страница читает их в браузере</span></div>
+        <div class="cn-hero">
+          <div class="cn-pick">
+            <b>01 · открой свою папку</b>
+            <p>Chrome, Arc или Edge на компьютере: выбери папку или перетащи её сюда из Finder. каждый файл станет фигурой, ссылки <code>[[...]]</code> – линиями, папки – разделами слева. правки сохраняются прямо в файлы.</p>
+            <div class="cn-row"><button id="pickFolder" class="go" type="button">выбрать папку</button><button id="resumeFolder" type="button" hidden>продолжить с прошлой папкой</button><button id="demoFolder" type="button" title="папка примера «Кедр» в памяти браузера: так выглядит Local">посмотреть на примере</button></div>
+            <p class="cap" id="fsaNote">работает в Chrome, Arc и Edge на компьютере · Safari, Firefox и телефон папку не открывают: «посмотреть на примере» работает везде</p>
+          </div>
+          <pre class="cn-tree" aria-label="как устроена папка">~/company
+├── AGENTS.md      точка входа агента
+├── CLAUDE.md      @AGENTS.md
+├── company.md     компания, уровень
+├── context/       {context} сетап, системы
+├── raw/           {raw} выгрузка – дата
+├── tasks/ runs/   задача и первый запуск
+├── processes/     {process} · {map}
+└── people/ lab/   роли и люди лабы</pre>
+        </div>
+        <div class="cn-opt">
+          <b>что увидишь</b>
+          <p>граф своей папки, разделы-аккордеон с шаблоном имени, «первый шаг» из пяти пунктов и проверку нейминга по твоим файлам в досье справа. без сервера агенты не запускаются: для них полный режим ниже.</p>
+        </div>
+        <div class="cn-opt">
+          <b>02 · полный режим: агенты, коммиты, Obsidian</b>
+          <p>нужны git и Node.js 18+ (<code>brew install git node</code>). <a href="ain4-harness-kit.zip" download>архив набора ↓</a>, распакуй в <code>~/ain4-harness</code>. new.sh собирает всю папку примера по фазам, от пустой до Demo Day, и открывает граф на localhost:4747; существующую папку не перезаписывает.</p>
+          <div class="cmd"><code id="cmdOpen">~/ain4-harness/bin/new.sh ~/company</code><button type="button" data-copy="cmdOpen">копировать</button></div>
+          <div class="cmd"><code id="cmdAgent">cd ~/company &amp;&amp; claude</code><button type="button" data-copy="cmdAgent">копировать</button></div>
+          <div class="cn-row"><a class="btnlink" href="http://localhost:4747/?mode=live&amp;intro=0" target="_blank" rel="noopener">открыть localhost:4747 ↗</a><span class="cap">своя папка: <code>bin/open.sh ~/company</code> · копия: <code>bin/fork.sh ~/company ~/company-try</code> · стоп: <code>bin/stop.sh</code></span></div>
+        </div>
+      </div>
+    <div id="narr"><span id="narrTag">сейчас</span><span id="narrText">–</span></div>
+  </section>
+
+  <section id="colR">
+    <div class="panel" id="anketaP"><h2 class="fold-h" data-fold="qa"><span>04 · анкета компании</span><em id="qaCount">0/8</em></h2><dl id="qa"></dl></div>
+    <div class="panel" id="stepP"><h2 class="fold-h" data-fold="step"><span>05 · недели и агенты</span><em class="cap" style="margin:0">клик – карточка</em></h2>
+      <div id="weeksBox" class="weeks"></div>
+      <div id="agentsBox" class="agents"></div>
+    </div>
+    <div class="panel" id="lanesP"><h2 class="fold-h" data-fold="lanes"><span>05 · полосы агентов · стадия 3</span><em id="laneCount">0</em></h2><div id="lanes"></div></div>
+    <div class="panel" id="dashP">
+      <h2><span>06 · досье лабы</span><em class="cap" style="margin:0">клик раскрывает</em></h2>
+      <div id="tabBody">
+        <details class="acc" data-tab="principles" open><summary><b>принципы · люди · система</b><small>как харнес зарождается по фазам</small></summary><div class="tabpane" id="principlesBox"></div></details>
+        <details class="acc" data-tab="open"><summary><b>что открывается когда</b><small>недели, стадии, навыки, гости</small></summary><div class="tabpane" id="openBox"></div></details>
+        <details class="acc" data-tab="arts"><summary><b>артефакты и дашборды</b><small>живые макеты по фазам</small></summary><div class="tabpane" id="artsBox"></div></details>
+        <details class="acc" data-tab="denis"><summary><b>практика Дениса · 01.12</b><small>минуты, точки A, B, C, карточка, пять разделов</small></summary><div class="tabpane" id="denisBox"></div></details>
+        <details class="acc" data-tab="first"><summary><b>первый шаг</b><small id="stepCount">0/5</small></summary><div class="tabpane"><ol id="firstStep"></ol></div></details>
+        <details class="acc" data-tab="stepan"><summary><b>Степан на шкалах</b><small>обвязка, пять уровней, что мешает</small></summary><div class="tabpane" id="stepanBox"></div></details>
+        <details class="acc" data-tab="cases"><summary><b>кейсы компаний</b><small>уровни 4–5 и слайды</small></summary><div class="tabpane" id="casesBox"></div></details>
+        <details class="acc" data-tab="mat"><summary><b>открытые материалы лабы</b><small>идеи: пререквизит, видео, домашка</small></summary><div class="tabpane" id="matBox"></div></details>
+        <details class="acc" data-tab="naming"><summary><b>нейминг и конвенции</b><small id="namingSub">на реальном списке файлов</small></summary><div class="tabpane" id="namingBox"></div></details>
+        <details class="acc" data-tab="lab" open><summary><b>лаба · люди</b><small>ведущие, команда, гости сред и пятниц</small></summary><div class="tabpane"><div id="labBox">
+          <div id="peopleBox" class="people"></div>
+          <div class="lab-week"><span><b>пн</b>лекция Степана</span><span><b>вт</b>практика Дениса</span><span><b>ср</b>воркшоп</span><span><b>пт</b>гость</span><span><b>сб</b>office hours и тройки</span><span><b>21.12</b>Demo Day</span></div>
+
+          <p class="cap">публичный слой: имя, роль в лабе, слот. лаба: <a href="https://ai-native.aimindset.org/" target="_blank" rel="noopener">ai-native.aimindset.org ↗</a></p>
+
+        </div></div></details>
+        <details class="acc" data-tab="dash"><summary><b>онтология</b><small>метрики и связи типов</small></summary><div class="tabpane"><div id="metrics"></div><div id="coverage"></div></div></details>
+        <details class="acc" data-tab="tools"><summary><b>подключения</b><small>инструменты папки</small></summary><div class="tabpane"><div id="tools"></div></div></details>
+        <details class="acc" data-tab="sessions"><summary><b>сессии</b><small>запуски агентов</small></summary><div class="tabpane"><div id="sessions"></div></div></details>
+        <details class="acc liveonly" data-tab="console"><summary><b>консоль</b><small>задача агенту в этой папке</small></summary><div class="tabpane">
+          <div id="consoleOff" hidden></div>
+          <form id="consoleForm">
+            <div class="crow"><select id="cRunner"><option value="claude">claude · локально</option><option value="codex">codex · локально</option></select><select id="cModel" title="модель"></select></div>
+            <textarea id="cPrompt" rows="3" placeholder="задача агенту внутри этой папки"></textarea>
+            <div id="cPresets">
+              <button type="button" data-p="Прочитай company.md и карту процесса. Опиши процесс в пяти строках: шаги, кто делает, что отдано агенту, где человек подтверждает, цифра до и после. Отметь, где пришлось угадывать.">процесс</button>
+              <button type="button" data-p="Проведи со мной разговор по плагину Степана Гершуни (github.com/Gerstep/ai-native-plugin): контекст компании и уровень, один еженедельный процесс, что агент делает сам, что готовит человеку, что остаётся людям, цифры с пометкой «измерено» или «оценка». Ничего не записывай до моего «да».">карточка</button>
+              <button type="button" data-p="Прочитай AGENTS.md и gates/. Где в процессе агент останавливается и ждёт человека? Назови гейт и файл.">гейты</button>
+              <button type="button" data-p="Прочитай AGENTS.md. По скиллу reconcile сверь последнюю выгрузку в raw/ с прошлой неделей. Расхождения списком с цифрой и файлом, ничего не отправляй.">сверка</button>
+              <button type="button" data-p="Прочитай dashboards/ и logs/. Заполни строку «факт» за эту неделю и скажи одним предложением, что изменилось. Все цифры с пометкой.">факт недели</button>
+            </div>
+            <div class="crow"><button type="submit">запустить</button><span id="cStatus" class="cap">запуск отправляет задачу выбранному AI-провайдеру; используются ваши доступы<b id="consoleHost" hidden>–</b></span></div>
+            <div id="cMsg" class="cap"></div>
+          </form>
+          <div id="runs"></div>
+
+        </div></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="tl">
+  <div class="ctrl" id="ctrl">
+    <button id="prev" title="предыдущая фаза · ←">⏮</button>
+    <button id="play" title="пауза · пробел">❚❚</button>
+    <button id="next" title="следующая фаза · →">⏭</button>
+    <button id="speed" title="скорость">1×</button>
+    <button id="end" title="в конец · End">⇥</button>
+    <button id="restart" title="сначала · r">↺</button>
+    <button id="stopsBtn" title="остановки с пояснением после каждой фазы · s">стопы</button>
+  </div>
+  <div id="phases"></div>
+  <div id="bar"><i></i></div>
+</footer>
+
+<aside id="preview" hidden>
+  <header><div><b id="pvTitle"></b><span id="pvPath"></span></div><button id="pvClose" aria-label="закрыть">×</button></header>
+  <div id="pvBar">
+    <button id="pvFull" title="во всю ширину · W">⤢</button><button id="pvView" class="on fileonly" title="как читается">вид</button><button id="pvRaw" class="fileonly" title="исходный текст">исходник</button><button id="pvEdit" class="liveonly editonly fileonly" title="править файл с живым превью">править</button><button id="pvHist" class="liveonly srvonly fileonly" title="версии файла: посмотреть, сравнить, вернуть">история</button>
+    <span class="sp"></span>
+    <button id="pvSave" class="liveonly editonly" hidden title="сохранить и закоммитить · ⌘S">сохранить</button>
+    <span class="pvbr fileonly"></span><span class="pvlab fileonly">открыть</span><button id="pvObs" class="liveonly srvonly fileonly" title="открыть файл в Obsidian">Obsidian</button><button id="pvFinder" class="liveonly srvonly fileonly" title="показать в Finder">Finder</button><button id="pvApp" class="liveonly srvonly fileonly" title="открыть в приложении по умолчанию">приложение</button><a id="pvGh" class="pvlink fileonly" target="_blank" rel="noopener" title="файл в репозитории GitHub · нужен доступ к ai-mindset-org">GitHub ↗</a><button id="pvDl" class="fileonly" title="скачать файл и открыть у себя">скачать</button>
+  </div>
+  <div id="pvInfo" class="fileonly"></div>
+  <div id="pvLinks"></div>
+  <div id="pvWrap">
+    <textarea id="pvEditor" hidden spellcheck="false"></textarea>
+    <pre id="pvBody"></pre>
+    <div id="pvMd" class="md" hidden></div>
+    <iframe sandbox="allow-scripts" referrerpolicy="no-referrer" id="pvFrame" hidden title="рендер"></iframe>
+  </div>
+  <div id="pvNote" class="cap"></div>
+</aside>
+
+<div id="search" hidden role="dialog" aria-label="поиск">
+  <div class="box">
+    <input id="q" autocomplete="off" spellcheck="false" placeholder="файл, скилл, правило, фаза…">
+    <ol id="qres"></ol>
+    <div class="cap">↑↓ выбрать · Enter открыть · Esc закрыть</div>
+  </div>
+</div>
+
+<div id="intro" hidden role="dialog" aria-modal="true" aria-labelledby="inTitle">
+  <div class="card">
+    <div class="st-hd"><span>AI Mindset · AI Native 4 · 30.11–21.12.2026</span><span>fig. 0</span></div>
+    <div class="in-hero">
+      <div>
+        <h3 id="inTitle">выбери контур: стадия 1 из 5</h3>
+        <p>вымышленная компания «Кедр» (пример) – оптовый дистрибьютор. процесс – еженедельный отчёт по продажам из 1С для собственника: так выбрано, потому что шестеро участников пришли с отчётностью и финансами. на первой стадии вокруг него вырастает рабочая папка: задача и источник, первый запуск, карточка и карта процесса. правила, скиллы, полосы агентов и замер ждут своих стадий. цифры примера – оценка.</p>
+      </div>
+      <canvas class="vox" id="inVox" data-art="konveyer" aria-label="воксельная сцена: конвейер"></canvas>
+    </div>
+    <div class="stg-rail in-rail" id="inStages"></div>
+    <div id="inPlay" hidden></div>
+    <p class="lv-cap">пять уровней AI-native компании из лекции Степана Гершуни 30.11 = пять стадий харнеса. стадия 1 открыта и разворачивается по шагам. клик по закрытой стадии – краткий проигрыш на 10–20 секунд, без раскрытия</p>
+    <div class="resource-links"><a href="guide.html" target="_blank" rel="noopener">история и где открывается →</a><a href="guide.html#naming" target="_blank" rel="noopener">нейминг →</a><a href="https://ai-native.aimindset.org/" target="_blank" rel="noopener">AI Native ↗</a><a href="ain4-harness-kit.zip" download>скачать набор ↓</a></div><ul id="inPoints">
+      <li>история слева направо: клик по правому краю графа или <kbd>→</kbd> проигрывает одну фазу и останавливается на подписи; левый край – шаг назад</li>
+      <li>сначала захламлённая папка и агент, который путается; потом разделы, нейминг на глазах, правила, анкета «Кедра», процесс и кто его вызывает, первый запуск по карточке Дениса, досье лабы</li>
+      <li>клик по любому узлу, папке, агенту, человеку или блоку недели – карточка справа во всю высоту; агентов можно вызвать показательно</li>
+      <li><kbd>⌘K</kbd> – поиск по людям, агентам, навыкам, неделям, фазам и файлам; ▶ – сборка подряд с карточками после фаз</li>
+      <li><kbd>F</kbd> – весь экран без меню · <kbd>M</kbd> – звук · <kbd>пробел</kbd> – плей и пауза · <kbd>?</kbd> – все шорткаты</li>
+    </ul>
+    <div class="st-ft"><button id="inEnd" type="button">сразу финал</button><a class="pagelink2" href="guide.html">Guide</a><span class="sp"></span><button id="inGo" type="button" class="go">стадия 1 · начать историю →</button></div>
+  </div>
+</div>
+
+<div id="help" hidden role="dialog" aria-modal="true" aria-label="шорткаты"><div class="card"></div></div>
+
+<div id="stageCard" hidden role="dialog" aria-modal="true" aria-label="стадия"><div class="card"></div></div>
+
+<div id="stop" hidden role="dialog" aria-modal="true" aria-labelledby="stTitle">
+  <div class="card">
+    <div class="st-hd"><span id="stNum">фаза 00</span><span id="stStep">1 / 10</span></div>
+    <h3 id="stTitle"></h3>
+    <p id="stLead"></p>
+    <ul id="stPoints"></ul>
+    <dl id="stWhy" class="why" hidden></dl>
+    <div id="stFiles"></div>
+    <div class="st-ft">
+      <button id="stOff" type="button" title="смотреть без остановок">без остановок</button>
+      <span class="sp"></span>
+      <button id="stGo" type="button" class="go">продолжить →</button>
+    </div>
+  </div>
+</div>
+
+<script>window.AINART_BASE = '';</script>
+<script src="ain-art.js"></script>
+<script src="stages.js"></script>
+<script src="vendor/d3.min.js"></script>
+<script src="layer2.js"></script>
+<script src="layer3.js"></script>
+<script src="app.js"></script>
+<script src="story.js"></script>
+<script src="v4.js"></script>
+<script>(() => { const A = window.AIN4; if (A) A.vox(document.getElementById('inVox'), 'konveyer', { pad: 4, dur: 8, label: 'воксельная сцена: конвейер, голубое агенту, белое человеку; двигается под курсором' }); })();</script>
+</body>
+</html>

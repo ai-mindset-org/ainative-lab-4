@@ -1,0 +1,23 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>журнал запусков · отчёт по понедельникам</title><style>
+:root{--ink:#17181a;--mut:#6b6c68;--hair:#dcdad2;--bg:#f7f6f1;--card:#fff;--acc:#1f8fc4;--vio:#7a5cff;--ora:#e07a1f;--grn:#1d9f72;--red:#d2453b}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 ui-sans-serif,-apple-system,"Segoe UI",sans-serif}
+.w{padding:18px 18px 22px;max-width:760px;margin:0 auto}.hd{display:flex;justify-content:space-between;gap:10px;align-items:baseline;border-bottom:1px solid var(--ink);padding-bottom:8px;margin-bottom:14px}
+.hd b{font-size:16px;font-weight:600}.mono,.hd span,.tag,small{font:11px/1.4 ui-monospace,"SFMono-Regular",Menlo,monospace;color:var(--mut)}
+.k{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.kc{background:var(--card);border:1px solid var(--hair);border-radius:10px;padding:12px}
+.kc i{display:block;font-style:normal;font:11px ui-monospace,Menlo,monospace;color:var(--mut)}.kc b{display:block;font-size:24px;font-weight:600;margin:4px 0}
+.tag{display:inline-block;border:1px solid var(--hair);border-radius:99px;padding:1px 8px;margin:2px 4px 0 0;background:var(--card)}.tag.m{border-color:var(--grn);color:var(--grn)}.tag.e{border-color:var(--ora);color:var(--ora)}
+.gap{margin-top:12px;border:1px dashed var(--ora);border-radius:10px;padding:10px 12px;background:#fff7ee}.ok{color:var(--grn)}.st{color:var(--red)}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--hair);vertical-align:top}th{font:11px ui-monospace,Menlo,monospace;color:var(--mut);font-weight:400}
+.c1{border-left:3px solid var(--acc)}.c2{border-left:3px solid var(--vio)}.c3{border-left:3px solid var(--ora)}
+.lg{display:flex;flex-wrap:wrap;gap:12px;margin:10px 0 0}.lg span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.tabs{display:flex;gap:6px;margin-bottom:12px}.tabs button{font:12px ui-monospace,Menlo,monospace;border:1px solid var(--ink);background:transparent;color:var(--ink);border-radius:99px;padding:4px 12px;cursor:pointer}.tabs button.on{background:var(--ink);color:var(--bg)}
+.v{display:none}.v.on{display:block}.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.days div{background:var(--card);border:1px solid var(--hair);border-radius:8px;padding:8px 6px;min-height:84px;font-size:12px}.days b{display:block;font:11px ui-monospace,Menlo,monospace;color:var(--mut)}
+.row{display:grid;grid-template-columns:150px 1fr;gap:10px;align-items:center;margin:12px 0}.bars{display:grid;gap:4px}.bar{height:16px;border-radius:4px;background:var(--hair);position:relative}.bar i{position:absolute;inset:0 auto 0 0;border-radius:4px;background:var(--c)}.bar em{position:absolute;right:6px;top:0;font:11px/16px ui-monospace,Menlo,monospace;font-style:normal;color:var(--ink)}
+.ft{margin-top:14px;padding-top:8px;border-top:1px solid var(--hair)}ul{margin:6px 0;padding-left:18px}li{margin:3px 0}
+@media (prefers-reduced-motion:no-preference){.bar i{animation:g .9s cubic-bezier(.2,.8,.2,1) both}@keyframes g{from{width:0!important}}}
+</style></head><body><div class="w"><div class="hd"><b>журнал запусков · отчёт по понедельникам</b><span>вид · строка на каждый запуск</span></div>
+<table><tr><th>запуск</th><th>полосы</th><th>статус</th><th>человек</th></tr>
+<tr class="c1"><td>пн 07.12 09:00</td><td>выгрузка → сверка (2 расхождения) → черновик 9/10</td><td class="ok">● ok</td><td>«да» 09:52</td></tr>
+<tr class="c3"><td>пн 14.12 09:00</td><td>выгрузка → сверка: касса не сошлась на 3% → автор не начал</td><td class="st">■ стоп</td><td>бухгалтер разобрал к 11:30</td></tr>
+<tr class="c1"><td>пн 21.12 09:00</td><td>0 расхождений → черновик 10/10</td><td class="ok">● ok</td><td>«да» 09:40 · Demo Day</td></tr></table>
+<div class="gap"><b>стоп 14.12 – гейт сработал</b><br>«сверка до черновика» остановила автора: ошибка не дошла до собственника.</div><p class="ft mono">пример · компания «Кедр» вымышлена, цифры – оценка</p></div></body></html>

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ru">
+<head><meta name="harness-surface" content="public">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIN4 Harness About</title>
+<meta name="description" content="Что такое харнес лабы AI Native 4: папка одного процесса компании, пять слоёв харнеса команды, полосы агентов, онтология папки и правило имён. Пример вымышлен, цифры – оценка.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AI Mindset">
+<meta property="og:title" content="AI Mindset · AI Native · харнес лабы · About">
+<meta property="og:description" content="Папка одного процесса компании: пять слоёв харнеса команды, полосы агентов, онтология и имена.">
+<meta property="og:image" content="https://ain4-harness.lab.aimindset.org/og.png?v=20261130">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI Mindset. AI Native, харнес лабы: воксельный конвейер, где голубые задачи уходят агенту, белые – человеку на проверку">
+<meta property="og:url" content="https://ain4-harness.lab.aimindset.org/access.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ain4-harness.lab.aimindset.org/og.png?v=20261130">
+<link rel="canonical" href="https://ain4-harness.lab.aimindset.org/access.html">
+<link rel="icon" href="assets/aim-logo.png">
+<link rel="stylesheet" href="doc.css">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; frame-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'"></head>
+<body><main class="wrap">
+<header id="hd"><img class="logo" src="assets/aim-logo.png" alt="AI Mindset"><div><h1>харнес · <span>AI Native 4</span> · About</h1><p>что это · слои · онтология · имена</p></div><nav class="pages"><a href="index.html">Demo</a><a href="index.html?layer=2">слой 2</a><a href="index.html?layer=3">слой 3</a><a href="guide.html">Guide</a><a class="on" href="access.html">About</a></nav></header>
+
+<p class="lead">Харнес – обвязка вокруг агента: файлы, которые он читает, правила, на которых останавливается, скиллы, по которым работает, и замер, по которому видно результат. Здесь харнес собран вокруг <b>одного процесса компании</b>. Граф показывает папку: каждая фигура – файл, линии – ссылки между файлами.</p>
+
+<section class="panel"><h2>01 · пример и его границы</h2>
+<p>«Кедр» – вымышленный оптовый дистрибьютор бытовой химии. Процесс – еженедельный отчёт по продажам из 1С для собственника: так выбрано, потому что шестеро участников лабы пришли с отчётностью и финансами. Все цифры примера помечены «оценка», так же их помечает карточка Степана. Реальных цифр участников и AI Mindset в наборе нет.</p>
+<p class="cap">люди лабы – публичный слой: имя, роль в лабе, слот. контактов и денег нет ни у кого. роли компании в примере без имён.</p>
+</section>
+
+<section class="panel"><h2>02 · пять слоёв харнеса команды и словарь Степана</h2>
+<table class="t"><tr><th>слой</th><th>у Степана, лекция 30.11</th><th>в папке</th><th>уровень шкалы</th></tr>
+<tr><td>контекст</td><td>контекст</td><td><code>company.md</code>, <code>context/</code>, <code>raw/</code></td><td>3 · общий контекст</td></tr>
+<tr><td>правила</td><td>контекст, который агент читает всегда</td><td><code>AGENTS.md</code>, <code>rules/</code>, <code>gates/</code></td><td>2 · навыки команды</td></tr>
+<tr><td>скиллы</td><td>скиллы · инструменты</td><td><code>skills/</code>, <code>tools/</code></td><td>2 · навыки команды</td></tr>
+<tr><td>карта</td><td>«процесс как продукт, у продукта есть owner»</td><td><code>processes/</code>, <code>people/</code></td><td>3 · общий контекст</td></tr>
+<tr><td>замер</td><td>evals · дашборд «было, план, факт»</td><td><code>evals/</code>, <code>logs/</code>, <code>dashboards/</code></td><td>4 · замкнутые циклы</td></tr></table>
+<p class="cap">пять уровней Степана: личные инструменты → навыки команды → общий контекст → замкнутые циклы решений → компания, которая улучшает себя.</p>
+</section>
+
+<section class="panel"><h2>03 · полосы агентов</h2>
+<table class="t"><tr><th>полоса</th><th>кто</th><th>скилл</th><th>пишет в</th></tr>
+<tr><td>загрузчик</td><td>агент</td><td><code>1c-export</code></td><td><code>raw/</code></td></tr>
+<tr><td>сверщик</td><td>агент</td><td><code>reconcile</code></td><td><code>notes/</code></td></tr>
+<tr><td>автор</td><td>агент</td><td><code>report-draft</code></td><td><code>drafts/</code></td></tr>
+<tr><td>критик</td><td>агент</td><td><code>report-critic</code></td><td><code>evals/</code></td></tr>
+<tr><td>владелец процесса</td><td>человек</td><td>гейт «отправляет человек»</td><td><code>decisions/</code></td></tr></table>
+<p class="cap">гейты: <a class="wl" data-doc="gates/{gate} reconcile before draft.md">сверка до черновика</a> · <a class="wl" data-doc="gates/{gate} owner sends report.md">отправляет человек</a></p>
+</section>
+
+<section class="panel"><h2>04 · онтология папки</h2>
+<table class="t"><tr><th>тип</th><th>папка</th><th>что</th></tr>
+<tr><td><code>company</code></td><td>корень</td><td>компания, уровень, один процесс, что выучено</td></tr>
+<tr><td><code>process</code> · <code>map</code></td><td><code>processes/</code></td><td>карточка по плагину и карта из пяти полей</td></tr>
+<tr><td><code>role</code></td><td><code>people/</code></td><td>роли процесса: <code>kind: human</code> или <code>agent</code></td></tr>
+<tr><td><code>rule</code> · <code>gate</code></td><td><code>rules/</code> · <code>gates/</code></td><td>что агент читает всегда и где останавливается</td></tr>
+<tr><td><code>skill</code> · <code>tool</code></td><td><code>skills/</code> · <code>tools/</code></td><td>инструкция полосы и подключение</td></tr>
+<tr><td><code>eval</code> · <code>log</code> · <code>routine</code></td><td><code>evals/</code> · <code>logs/</code> · <code>routines/</code></td><td>рубрика и прогоны, журнал запусков, расписание</td></tr>
+<tr><td><code>dashboard</code></td><td><code>dashboards/</code></td><td>было, план, факт</td></tr>
+<tr><td><code>raw</code> · <code>note</code> · <code>decision</code> · <code>meeting</code></td><td>свои папки</td><td>сырьё как есть, разобранное, решения с причиной, встречи</td></tr>
+<tr><td><code>person</code> · <code>project</code></td><td><code>lab/</code> · <code>projects/</code></td><td>люди лабы, лаба и Demo Day</td></tr></table>
+<p>Правило имён: <code>{type} описание – YYYY-MM-DD.md</code> – тип в фигурных скобках, дата в конце после короткого тире. Связи – ссылки <code>[[...]]</code>, граф рисует именно их.</p>
+<p class="cap">открыть файл набора: <a class="wl" data-doc="AGENTS.md">AGENTS.md</a> · <a class="wl" data-doc="README.md">README</a> · <a class="wl" data-doc="dashboards/{dashboard} process was plan fact.md">дашборд</a> · <a class="wl" data-doc="logs/{log} report runs.md">журнал</a></p>
+</section>
+
+<section class="panel"><h2>05 · режимы</h2>
+<table class="t"><tr><th>режим</th><th>что видно</th></tr>
+<tr><td>Demo</td><td>рост папки примера по фазам открытой стадии (стадия 1: 9 фаз из 14), без сервера, в браузере</td></tr>
+<tr><td>Local</td><td>своя папка на компьютере: <code>bin/open.sh</code> или выбор папки в Chrome, Arc, Edge</td></tr>
+<tr><td><code>?layer=2</code></td><td>рабочий контур: пять слоёв, полосы, словарь</td></tr>
+<tr><td><code>?layer=3</code></td><td>эффект: было, план, факт, журнал, Demo Day</td></tr></table></section>
+
+<footer>AI Mindset · AI Native 4 · харнес лабы · About · 30.11.2026</footer></main>
+<div id="drawer" hidden><header><div><b></b><span></span></div><button type="button" aria-label="закрыть">×</button></header><div class="md"></div></div>
+<script src="doc.js"></script>
+<script>window.HDOC.load();</script>
+</body></html>

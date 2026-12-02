@@ -1,0 +1,36 @@
+<!doctype html>
+<!-- link preview 1200×630: render tools/og.html → web/og.png (README · обложка ссылки). тёмная линия лабы AI Native, воксели ain-art -->
+<html lang="ru"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:JBM;src:url(../web/assets/jbmono-cyr.woff2) format('woff2');font-weight:100 800;unicode-range:U+0400-04FF,U+2116,U+2032}
+@font-face{font-family:JBM;src:url(../web/assets/jbmono-lat.woff2) format('woff2');font-weight:100 800}
+@font-face{font-family:Manrope;src:url(../web/assets/manrope-wght.ttf) format('truetype');font-weight:200 800}
+:root{--bg:#0a0a0a; --ink:#f2f2ee; --mute:#9b9b9b; --hair:#2c2c2c; --blue:#78cff0; --violet:#b39bff; --orange:#ffab57; --green:#5fe0b7}
+*{box-sizing:border-box; margin:0}
+body{width:1200px; height:630px; overflow:hidden; color:var(--ink); font-family:JBM,monospace; display:grid; grid-template-columns:560px 1fr; padding:44px 40px 40px 56px; gap:10px;
+  background-color:var(--bg); background-image:radial-gradient(700px 460px at 78% 52%,rgba(94,116,146,.24),transparent 70%),linear-gradient(rgba(120,207,240,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(120,207,240,.04) 1px,transparent 1px); background-size:auto,60px 60px,60px 60px}
+.l{display:flex; flex-direction:column; min-width:0}
+.brand{display:flex; gap:16px; align-items:center}
+.brand img{width:64px; height:64px; filter:invert(1); object-fit:contain}
+.brand b{font:800 38px/1 Manrope,sans-serif; letter-spacing:-.02em}
+.type{margin-top:54px; font:800 74px/.98 Manrope,sans-serif; letter-spacing:-.035em}
+.type span{display:block; color:var(--blue)}
+.sub{margin-top:26px; font-size:20px; line-height:1.45; color:#cfd8df}
+.wk{display:flex; gap:8px; margin-top:auto}
+.wk b{flex:1; font-weight:500; font-size:16px; padding:10px 12px; border:1px solid var(--hair); border-top:4px solid var(--c)}
+.wk b small{display:block; color:var(--c); font-size:12px; letter-spacing:.1em; text-transform:uppercase; margin-bottom:3px}
+.r{position:relative}
+canvas{width:100%; height:100%; display:block}
+.tag{position:absolute; right:4px; bottom:0; font-size:15px; color:var(--mute); letter-spacing:.04em}
+</style></head><body>
+<div class="l">
+  <div class="brand"><img src="aim-logo-light.png" alt=""><b>AI Mindset</b></div>
+  <div class="type">AI Native<span>харнес лабы</span></div>
+  <p class="sub">один процесс компании за три недели: карта, полосы агентов, было · план · факт</p>
+  <div class="wk"><b style="--c:var(--blue)"><small>неделя 1</small>мир</b><b style="--c:var(--violet)"><small>неделя 2</small>рабочий контур</b><b style="--c:var(--orange)"><small>неделя 3</small>эффект</b></div>
+</div>
+<div class="r"><canvas id="c"></canvas><span class="tag">AIN4 · 30.11–21.12.2026</span></div>
+<script>window.AINART_BASE = '../web/';</script>
+<script src="../web/ain-art.js"></script>
+<script>window.AINART.mount(document.getElementById('c'), 'konveyer', { tone: 'night', pad: 0, dur: 8, badge: false, pose: 0.42, hold: true, dpr: 1 });</script>
+</body></html>
