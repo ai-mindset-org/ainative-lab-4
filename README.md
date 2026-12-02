@@ -8,6 +8,8 @@
 
 Граф: https://ain4-harness.lab.aimindset.org/ · guide: https://ain4-harness.lab.aimindset.org/guide.html
 
+Все публичные материалы лабы, сроки стадий и сверка с плагином Степана: [`MATERIALS.md`](MATERIALS.md) · личный харнес ведущего: [`SELF-HARNESS.md`](SELF-HARNESS.md)
+
 ## три недели
 
 | неделя | даты | слово | стадия Степана | что появляется в папке |
@@ -70,6 +72,8 @@ SETUP.md        установка за три команды
 MODES.md        режимы показа, параметры адреса, клавиши
 CHANGELOG.md    версии харнеса AIN4
 naming-convention.md   правило имён файлов
+MATERIALS.md    публичные материалы: харнес, плагин Степана, кейс ACME, игра, Техничка
+SELF-HARNESS.md личный харнес ведущего на тех же пяти слоях
 ```
 
 Начать: `git clone https://github.com/ai-mindset-org/ainative-lab-4 ~/ain4-harness`, дальше [`SETUP.md`](SETUP.md).

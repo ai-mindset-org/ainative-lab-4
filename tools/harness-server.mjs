@@ -54,11 +54,11 @@ let toolsCache = { at: 0, data: null };
 function toolsStatus() {
   if (Date.now() - toolsCache.at < 60000 && toolsCache.data) return toolsCache.data;
   const has = (bin) => !!sh('which', [bin]);
-  const lms = process.env.AIM_LMS_TOKEN ? sh('curl', ['-s', '-m', '4', 'https://learn.aimindset.org/api/v1']) : '';
+  const lms = process.env.AIM_LMS_TOKEN && process.env.AIM_LMS_URL ? sh('curl', ['-s', '-m', '4', process.env.AIM_LMS_URL + '/api/v1']) : '';
   const ssh = SERVER_HOST ? sh('ssh', ['-o', 'BatchMode=yes', '-o', 'ConnectTimeout=4', SERVER_HOST, 'command -v codex >/dev/null && echo ok']) : '';
   const data = [
     ...ENV_TOOLS.map(([id, env, what]) => ({ id, what, ready: !!process.env[env], hint: `export ${env}=… в ~/.zshrc`, env })),
-    { id: 'lms-api', what: 'learn.aimindset.org/api/v1 отвечает', ready: !!lms && lms.includes('"ok":true') },
+    { id: 'lms-api', what: 'API LMS отвечает (адрес в AIM_LMS_URL)', ready: !!lms && lms.includes('"ok":true') },
     { id: 'claude', what: 'Claude Code CLI', ready: has('claude') },
     { id: 'codex', what: 'Codex CLI локально', ready: has('codex') },
     { id: 'sotnik', what: SERVER_HOST ? `Сотник: codex на ${SERVER_HOST}` : 'Сотник: задай HARNESS_SERVER_HOST', ready: ssh === 'ok' },
