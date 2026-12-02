@@ -1288,3 +1288,31 @@ iframe.art-frame{display:block; width:100%; height:min(62vh,560px); border:1px s
   #phaseCard{opacity:1}
   #phaseCard.out{opacity:0}
 }
+
+/* ---------- v5 · 02.12: одна система, справа – слои папки по карточке шага ---------- */
+body.v5 #anketaLink, body.v5 header .pagelink[href*="ai-native"], body.v5 #fullBtn, body.v5 .pages a[href="access.html"], body.v5 #stepP{display:none!important}
+body.v5 #dashP details[data-tab="principles"], body.v5 #dashP details[data-tab="first"], body.v5 #dashP details[data-tab="stepan"], body.v5 #dashP details[data-tab="cases"], body.v5 #dashP details[data-tab="mat"], body.v5 #dashP details[data-tab="dash"], body.v5 #dashP details[data-tab="tools"], body.v5 #dashP details[data-tab="sessions"]{display:none}
+#layersP .ly{list-style:none; margin:0; padding:0; display:grid; gap:4px}
+#layersP .ly li{display:grid; grid-template-columns:18px 72px minmax(0,1fr) 26px; align-items:baseline; gap:6px; padding:3px 6px 3px 4px; border-left:3px solid var(--c); cursor:pointer; opacity:.42; transition:opacity .35s, background .35s}
+#layersP .ly li.on{opacity:1}
+#layersP .ly li.cur{background:color-mix(in srgb, var(--c) 16%, transparent)}
+#layersP .ly li:hover, #layersP .ly li:focus-visible{background:color-mix(in srgb, var(--c) 22%, transparent); outline:none}
+#layersP .ly i{font-style:normal; color:var(--c); font-size:11px}
+#layersP .ly b{color:var(--c); font-weight:600; font-size:12.5px}
+#layersP .ly small{font-size:10.5px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+#layersP .ly em{font-style:normal; text-align:right; font-size:11px; color:var(--ink)}
+#layersP .ly-now{margin:7px 0 6px; font-size:11px; color:var(--muted); min-height:15px}
+#layersP .ly-now b{color:var(--c); font-weight:600}
+#layersP .ly-wk{display:grid; gap:3px; border-top:1px dashed var(--soft); padding-top:6px}
+#layersP .wk5{display:grid; grid-template-columns:110px minmax(0,1fr) auto; white-space:nowrap; align-items:baseline; gap:6px; padding:3px 4px; border-left:3px dashed var(--c); color:var(--muted); text-decoration:none; font-size:11px}
+#layersP .wk5.open{border-left-style:solid; color:var(--ink)}
+#layersP .wk5 b{color:var(--c); font-weight:600}
+#layersP .wk5 small{display:none; font-size:10.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+#layersP .wk5 em{font-style:normal; font-size:10px; letter-spacing:.06em; color:var(--c); border:1px solid var(--c); padding:0 4px}
+#layersP .wk5:hover{background:color-mix(in srgb, var(--c) 14%, transparent)}
+@media (max-width:760px){#layersP .ly li{grid-template-columns:18px 70px minmax(0,1fr) 24px} #layersP .wk5{grid-template-columns:96px minmax(0,1fr) auto}}
+.l2-ev{display:grid; grid-template-columns:84px minmax(0,1fr); gap:5px 10px; margin:10px 0 4px; font-size:12px; line-height:1.45}
+.l2-ev dt{color:var(--violet); text-transform:uppercase; letter-spacing:.1em; font-size:10.5px; padding-top:2px}
+.l2-ev dd{margin:0} .l2-ev code{font-size:11.5px}
+
+#layersP{flex:none} body.v5 #colR{grid-template-rows:auto auto minmax(180px,1fr)}

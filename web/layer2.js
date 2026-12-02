@@ -23,7 +23,7 @@
     { k: 'правила', c: 'AGENTS.md, rules/, gates/', st: 'контекст (читается всегда)', lv: '2 · навыки команды',
       a: 'семь правил и два гейта: сверка до черновика, отправляет человек', b: 'без них агент уверенно пишет цифру, которой нет в выгрузке, и отправляет сам',
       hot: (d) => isAny(d, ['AGENTS.md', 'CLAUDE.md', 'rules', 'gates']), warm: () => false },
-    { k: 'скиллы', c: 'skills/ и tools/', st: 'скиллы и инструменты', lv: '2 · навыки команды',
+    { k: 'навыки', c: 'skills/ и tools/', st: 'скиллы и инструменты', lv: '2 · навыки команды',
       a: 'четыре скилла полос и подключения: 1С на чтение, Claude Code, Codex, MCP LMS', b: 'без них инструкция каждый раз приходит из чата и каждый раз немного другая',
       hot: (d) => isAny(d, ['skills', 'tools']) || /^agent:/.test(d.id), warm: () => false },
     { k: 'карта', c: 'карточка, карта из пяти полей, роли', st: '«процесс как продукт, у продукта есть owner»', lv: '3 · общий контекст',
@@ -46,7 +46,7 @@
   const WORDS = [
     ['контекст', 'контекст', 'company.md, context/, raw/'],
     ['правила', 'контекст · то, что агент читает всегда', 'AGENTS.md, rules/, gates/'],
-    ['скиллы', 'скиллы · инструменты', 'skills/, tools/'],
+    ['навыки', 'скиллы · инструменты', 'skills/, tools/'],
     ['карта', '«процесс как продукт, у продукта есть owner»', 'processes/, people/'],
     ['замер', 'evals · дашборд «было, план, факт»', 'evals/, logs/, dashboards/'],
   ];
@@ -135,7 +135,7 @@
       const k = LANES.find((x) => x.k === capBlock);
       if (k) { t = `${on[k.k] ? '+' : '–'} ${k.name} · ${n}/${LANES.length}`; a = on[k.k] ? k.map : k.out; }
       else { t = `полосы · ${n}/${LANES.length}`; a = n === LANES.length ? ALL_ON : 'выключи полосу справа – на графе видно, что пропадает'; }
-    } else { t = 'словарь'; a = 'контекст · правила · скиллы · карта · замер'; b = STEPAN; }
+    } else { t = 'словарь'; a = 'контекст · правила · навыки · карта · замер'; b = STEPAN; }
     cap.hidden = !t;
     cap.children[0].textContent = t; cap.children[1].textContent = a; cap.children[2].textContent = b;
   }
@@ -243,10 +243,12 @@
   intro.id = 'l2Intro'; intro.setAttribute('role', 'dialog'); intro.setAttribute('aria-modal', 'true'); intro.setAttribute('aria-labelledby', 'l2InTitle');
   intro.innerHTML = `<div class="card">
     <div class="st-hd"><span>AI Mindset · AI Native 4 · неделя 2</span><span>fig. 2.0</span></div>
-    <h3 id="l2InTitle">2 · рабочий контур: процесс раздан полосам</h3>
-    <p>папка недели 1 становится харнесом команды: пять слоёв, четыре полосы агентов и один человек, который говорит «да». пример – тот же отчёт из 1С.</p>
+    <h3 id="l2InTitle">2 · навыки команды: навык, проверка, гейт</h3>
+    <p>папка недели 1 начинает работать без чата: повторяемая работа становится навыком, у результата появляется проверка, у отправки – гейт. слои те же пять, растут правила, навыки и замер. пример – тот же отчёт из 1С.</p>
     <ol class="l2-chain l2-chain5">${STEPS.map((s, i) => `<li><b>${i + 1} ${esc(s.k)}</b><small>${esc(s.c)}</small></li>`).join('')}</ol>
-    <div class="l2-calls"><i>полосы</i>${LANES.map((b) => `<span><b>${esc(b.name)}</b> · ${esc(b.kind)}</span>`).join('')}</div>
+    <dl class="l2-ev"><dt>навык</dt><dd><code>skills/report-draft</code> – черновик: три цифры и одно «почему»</dd><dt>проверка</dt><dd><code>evals/{eval} report rubric.md</code> – пять пунктов по 2 балла, от 8 из 10 черновик идёт человеку; прогон критика 07.12: 9/10</dd><dt>гейт</dt><dd><code>gates/{gate} owner sends report.md</code> – отправляет только владелец процесса после «да»</dd></dl>
+    <p class="l2-then">сегодня, ср 02.12: зачем рождаются гейты. ср 09.12: прогон личного контура и эвалы с Виталием Клебаном</p>
+    <div class="l2-calls"><i>полосы · стадия 3</i>${LANES.map((b) => `<span><b>${esc(b.name)}</b> · ${esc(b.kind)}</span>`).join('')}</div>
     <p class="l2-then">«процесс как продукт, у продукта есть owner» – Степан Гершуни, лекция 30.11</p>
     <div class="l2-in-go"><button type="button" class="l2-go" id="l2InPlay">▶ проиграть · 40 с</button><button type="button" id="l2InSteps">по слоям →</button></div>
   </div>`;

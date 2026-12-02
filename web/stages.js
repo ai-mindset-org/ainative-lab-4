@@ -54,7 +54,7 @@
     { n: 1, name: 'личные инструменты', common: 'подписка', week: 'неделя 1 · мир', when: '30.11–05.12', c: 'blue',
       now: 'идёт сейчас: задача и её контекст. личный сетап, компания и уровень, сырьё, карточка задачи и первый запуск, карточка процесса из домашки Степана, карта из пяти полей, тройки субботы.',
       folders: 'company.md · AGENTS.md · context/ · raw/ · notes/ · tasks/ · runs/ · processes/ · people/' },
-    { n: 2, name: 'навыки команды', common: 'подписка + навыки', week: 'неделя 2 · я', when: '07–12.12', c: 'violet', preview: '?layer=2',
+    { n: 2, name: 'навыки команды', common: 'подписка + навыки', week: 'неделя 2 · я', when: '07–12.12', c: 'violet', preview: '?layer=2', today: 'превью сегодня · проверки и гейты',
       now: 'откроется 07.12: личный контекстный слой, правила и гейты, четыре скилла и подключения. лекция Степана 07.12 «шесть слоёв личной AI-системы», практика Дениса 08.12 «скиллы, проекты и личный digital brain», воркшоп 09.12 «прогон личного контура и эвалы» с Виталием Клебаном, пт 11.12 гость Даниил Кравцов.',
       folders: 'rules/ · gates/ · skills/ · tools/' },
     { n: 3, name: 'общий контекст', common: 'подписка + навыки + контекст', week: 'неделя 3 · компания', when: '14–19.12', c: 'green',
@@ -79,7 +79,7 @@
     return STAGES.map((s) => {
       const lk = !isOpen(s.n);
       return `<button type="button" class="stg c-${s.c}${lk ? ' lock' : ''}${s.n === active ? ' cur' : ''}" data-stage="${s.n}" title="${esc(`${s.n} · ${s.name} · ${s.week} ${s.when}`)}">`
-        + `<b><i>${s.n}</i>${esc(s.name)}</b><small>${lk ? `<span class="lk" aria-hidden="true"></span>закрыто · ${esc(s.week)} ${esc(s.when)}` : s.n === 1 ? `${esc(s.week)} · сейчас` : s.n === active ? `${esc(s.week)} · предпросмотр` : `${esc(s.week)} · открыто`}</small></button>`;
+        + `<b><i>${s.n}</i>${esc(s.name)}</b><small>${lk ? (s.today ? `<span class="lk" aria-hidden="true"></span>${esc(s.today)} →` : `<span class="lk" aria-hidden="true"></span>закрыто · ${esc(s.week)} ${esc(s.when)}`) : s.n === 1 ? `${esc(s.week)} · сейчас` : s.n === active ? `${esc(s.week)} · предпросмотр` : `${esc(s.week)} · открыто`}</small></button>`;
     }).join('');
   }
   function stageCard(n) {

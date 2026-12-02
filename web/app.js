@@ -1820,6 +1820,7 @@
       if (L2 && s.preview && n !== cur) { location.href = s.preview; return; }
       if (b.closest('#inStages') && n === 1) { $('inGo').click(); return; }
       if (b.closest('#inStages') && X().stagePlay) { X().stagePlay(n); return; }
+      if (!L2 && s.today && s.preview) { location.href = s.preview; return; } // v5: stage 2 is previewed today
       A4.stageCard(n);
     };
     rail.addEventListener('click', go);
