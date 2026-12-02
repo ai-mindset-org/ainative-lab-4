@@ -21,10 +21,10 @@
       a: 'company.md, context/ и raw/: что за компания, где цифры, что можно', b: 'без него агент додумывает компанию и берёт цифры из головы',
       hot: (d) => pathOf(d) === 'company.md' || top(d) === 'context', warm: (d) => isAny(d, ['raw', 'notes', 'lab', 'projects']) },
     { k: 'правила', c: 'AGENTS.md, rules/, gates/', st: 'контекст (читается всегда)', lv: '2 · навыки команды',
-      a: 'семь правил и два гейта: сверка до черновика, отправляет человек', b: 'без них агент уверенно пишет цифру, которой нет в выгрузке, и отправляет сам',
+      a: 'семь правил и два гейта: сверка до черновика, отправляет человек', b: 'без них агент уверенно пишет цифру, которой нет во входах, и отправляет сам',
       hot: (d) => isAny(d, ['AGENTS.md', 'CLAUDE.md', 'rules', 'gates']), warm: () => false },
     { k: 'навыки', c: 'skills/ и tools/', st: 'скиллы и инструменты', lv: '2 · навыки команды',
-      a: 'четыре скилла полос и подключения: 1С на чтение, Claude Code, Codex, MCP LMS', b: 'без них инструкция каждый раз приходит из чата и каждый раз немного другая',
+      a: 'четыре скилла полос и подключения: входы команд на чтение, Claude Code, Codex, MCP LMS', b: 'без них инструкция каждый раз приходит из чата и каждый раз немного другая',
       hot: (d) => isAny(d, ['skills', 'tools']) || /^agent:/.test(d.id), warm: () => false },
     { k: 'карта', c: 'карточка, карта из пяти полей, роли', st: '«процесс как продукт, у продукта есть owner»', lv: '3 · общий контекст',
       a: 'шаги, кто делает, что отдано агенту, где человек говорит «да», цифра до и после', b: 'без неё не видно, чьи руки на каком шаге и где ловится ошибка',
@@ -35,11 +35,11 @@
   ];
   // the lanes of the example: four agents and one human · what it does · what happens without it
   const LANES = [
-    { k: 'loader', name: 'загрузчик', kind: 'агент', skill: '1c-export', map: 'выгрузка 1С за неделю → raw/', out: 'аналитик снова выгружает руками: 30 минут каждую неделю (оценка)' },
-    { k: 'reconciler', name: 'сверщик', kind: 'агент', skill: 'reconcile', map: 'сверка с прошлой неделей и кассой → список расхождений', out: 'ошибка доходит до собственника: 2–3 раза в месяц (оценка)' },
-    { k: 'author', name: 'автор', kind: 'агент', skill: 'report-draft', map: 'черновик: три цифры и одно «почему» → drafts/', out: 'владелец процесса пишет письмо сам с нуля' },
+    { k: 'loader', name: 'загрузчик', kind: 'агент', skill: 'collect-inputs', map: 'входы недели → raw/', out: 'PM снова собирает входы руками: 30 минут каждую неделю (оценка)' },
+    { k: 'reconciler', name: 'сверщик', kind: 'агент', skill: 'reconcile', map: 'сверка с целью и прошлыми решениями → список конфликтов', out: 'неподтверждённый факт доходит до CEO: 2–3 раза в месяц (оценка)' },
+    { k: 'author', name: 'автор', kind: 'агент', skill: 'report-draft', map: 'черновик: три цифры, риски и решение для CEO → drafts/', out: 'владелец процесса пишет письмо сам с нуля' },
     { k: 'critic', name: 'критик', kind: 'агент', skill: 'report-critic', map: 'рубрика и счёт до человека → evals/', out: 'автор сам принимает свою работу' },
-    { k: 'owner', name: 'владелец процесса', kind: 'человек', skill: 'гейт «отправляет человек»', map: 'руководитель продаж читает черновик, говорит «да» и отправляет', out: 'отчёт уходит без человека: гейт нарушен, собственник узнаёт об ошибке последним' },
+    { k: 'owner', name: 'владелец процесса', kind: 'человек', skill: 'гейт «отправляет человек»', map: 'Надя читает черновик, говорит «да» и отправляет', out: 'отчёт уходит без человека: гейт нарушен, CEO узнаёт об ошибке последним' },
   ];
   const ALL_ON = 'все полосы на месте: агенты готовят, человек подтверждает в одной точке';
   // Stepan's vocabulary next to ours, side by side
@@ -142,7 +142,7 @@
 
   // ---------- graph ----------
   const G = { nodeSel: null, linkSel: null };
-  const SKILL_LANE = { '1c-export': 'loader', reconcile: 'reconciler', 'report-draft': 'author', 'report-critic': 'critic' };
+  const SKILL_LANE = { 'collect-inputs': 'loader', reconcile: 'reconciler', 'report-draft': 'author', 'report-critic': 'critic' };
   function blockOf(d) {
     if (!d) return null;
     if (d.block) return d.block;
@@ -244,9 +244,9 @@
   intro.innerHTML = `<div class="card">
     <div class="st-hd"><span>AI Mindset · AI Native 4 · неделя 2</span><span>fig. 2.0</span></div>
     <h3 id="l2InTitle">2 · навыки команды: навык, проверка, гейт</h3>
-    <p>папка недели 1 начинает работать без чата: повторяемая работа становится навыком, у результата появляется проверка, у отправки – гейт. слои те же пять, растут правила, навыки и замер. пример – тот же отчёт из 1С.</p>
+    <p>папка недели 1 начинает работать без чата: повторяемая работа становится навыком, у результата появляется проверка, у отправки – гейт. слои те же пять, растут правила, навыки и замер. пример – тот же отчёт ACME Labs для CEO.</p>
     <ol class="l2-chain l2-chain5">${STEPS.map((s, i) => `<li><b>${i + 1} ${esc(s.k)}</b><small>${esc(s.c)}</small></li>`).join('')}</ol>
-    <dl class="l2-ev"><dt>навык</dt><dd><code>skills/report-draft</code> – черновик: три цифры и одно «почему»</dd><dt>проверка</dt><dd><code>evals/{eval} report rubric.md</code> – пять пунктов по 2 балла, от 8 из 10 черновик идёт человеку; прогон критика 07.12: 9/10</dd><dt>гейт</dt><dd><code>gates/{gate} owner sends report.md</code> – отправляет только владелец процесса после «да»</dd></dl>
+    <dl class="l2-ev"><dt>навык</dt><dd><code>skills/report-draft</code> – черновик: три цифры, риски и решение для CEO</dd><dt>проверка</dt><dd><code>evals/{eval} report rubric.md</code> – пять пунктов по 2 балла, от 8 из 10 черновик идёт человеку; прогон критика 07.12: 9/10</dd><dt>гейт</dt><dd><code>gates/{gate} owner sends report.md</code> – отправляет только владелец процесса после «да»</dd></dl>
     <p class="l2-then">сегодня, ср 02.12: зачем рождаются гейты. ср 09.12: прогон личного контура и эвалы с Виталием Клебаном</p>
     <div class="l2-calls"><i>полосы · стадия 3</i>${LANES.map((b) => `<span><b>${esc(b.name)}</b> · ${esc(b.kind)}</span>`).join('')}</div>
     <p class="l2-then">«процесс как продукт, у продукта есть owner» – Степан Гершуни, лекция 30.11</p>
@@ -284,7 +284,7 @@
       const gate = paths.find((p) => /owner sends/.test(p));
       if (!gate) return;
       nodes.push({ id: 'l2:owner', layer: 'l2owner', title: 'владелец процесса · «да»', block: 'owner', pad: 90 });
-      for (const p of paths.filter((x) => /owner sends|report approved|owner report – 2026-12|sales head/.test(x))) links.push({ source: 'l2:owner', target: p, kind: 'wiki' });
+      for (const p of paths.filter((x) => /owner sends|report approved|ceo update – 2026-12|sales head/.test(x))) links.push({ source: 'l2:owner', target: p, kind: 'wiki' });
     },
     paint(nodeSel, linkSel) { G.nodeSel = nodeSel; G.linkSel = linkSel; repaint(); },
     mount() { /* the build plays on the main page */ },

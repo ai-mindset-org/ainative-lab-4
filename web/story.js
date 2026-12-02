@@ -67,7 +67,7 @@
       { d: 'ср 09.12', kind: 'воркшоп', who: 'Алекс и Виталий Клебан', person: 'lab/{person} Vitaly Kleban.md', t: 'прогон личного контура и эвалы', what: 'правило или скилл и журнал с тремя записями; свои evals' },
       { d: 'пт 11.12', kind: 'гость', who: 'Даниил Кравцов', person: 'lab/{person} Daniil Kravtsov.md', t: 'данные и AI в компании', what: 'откуда агенту брать данные компании' },
       { d: 'сб 12.12', kind: 'office hours', who: 'Алекс, Степан, кураторы', t: 'показ середины, молнии рабочих контуров', what: 'рабочий контур и прогон' },
-    ], skills: ['1c-export', 'reconcile', 'report-draft', 'report-critic', 'personal-dash'] },
+    ], skills: ['collect-inputs', 'reconcile', 'report-draft', 'report-critic', 'personal-dash'] },
     { n: 3, name: 'компания', when: '14–19.12', stage: 3, c: 'green', theme: 'контекстный слой команды: общие файлы, права, источник у каждого факта', blocks: [
       { d: 'пн 14.12', kind: 'лекция', who: 'Степан Гершуни', t: 'компания: аудит процессов и OrgBrain', what: 'три способа прочитать процесс, онтология и статус фактов' },
       { d: 'вт 15.12', kind: 'практика', who: 'Денис Смирнов', t: 'OrgBrain на команду', what: 'общая папка, действующее решение и его история' },
@@ -84,48 +84,48 @@
   const DQ = 'Денис, практика 01.12';
   const SK = {
     'task-card': { w: 1, name: 'task-card', title: 'карточка задачи', desc: 'карточка задачи из четырёх полей до запуска агента', use: 'новая задача агенту: «сделай отчёт», «собери цифры недели»',
-      ins: ['company.md', 'raw/{raw} 1c sales export – 2026-11-23.csv'], outs: ['tasks/{task} weekly numbers card – 2026-12-01.md'], who: 'аналитик, до первого запуска', gate: 'критерий проверки записан до запуска: «каждая цифра находится строкой в выгрузке»',
-      run: 'claude -p "прочитай AGENTS.md и заполни карточку задачи: три цифры недели для собственника"', got: 'карточка: кому – собственнику к пн 10:00 · вид – три цифры и «почему» · источник – выгрузка 1С за 23.11 · критерий – строка в выгрузке', phase: 'p07',
+      ins: ['company.md', 'raw/{raw} weekly inputs – 2026-11-23.csv'], outs: ['tasks/{task} weekly numbers card – 2026-12-01.md'], who: 'Надя, до первого запуска', gate: 'критерий проверки записан до запуска: «каждая цифра находится строкой во входах»',
+      run: 'claude -p "прочитай AGENTS.md и заполни карточку задачи: три цифры недели для CEO"', got: 'карточка: кому – Наде к пн 10:00 · вид – три цифры и решение для CEO · источник – входы недели за 23.11 · критерий – строка во входах', phase: 'p07',
       quote: '«Для каждой нужно описать входные источники, алгоритм выполнения и критерии оценки результата.»' },
     'first-run': { w: 1, name: 'first-run', title: 'первый запуск', desc: 'одно поручение, один разрешённый источник, ответ в runs/', use: 'карточка задачи готова и нужен первый ответ агента',
-      ins: ['AGENTS.md', 'tasks/{task} weekly numbers card – 2026-12-01.md', 'raw/{raw} 1c sales export – 2026-11-23.csv'], outs: ['runs/{run} first run codex – 2026-12-01.md', 'runs/{run} first run codex – 2026-12-01.html'], who: 'аналитик в Codex (точно так же в Claude Code)', gate: 'точка A – ответ лежит в папке; точка B – пара нашла каждую цифру строкой в источнике',
-      run: 'codex "прочитай AGENTS.md и карточку задачи. один прогон, ответ в runs/, назови путь"', got: 'три цифры с пометкой «измерено» и строкой выгрузки; «почему» – честный пробел: в выгрузке нет причины', phase: 'p07', art: 'runs/{run} first run codex – 2026-12-01.html',
+      ins: ['AGENTS.md', 'tasks/{task} weekly numbers card – 2026-12-01.md', 'raw/{raw} weekly inputs – 2026-11-23.csv'], outs: ['runs/{run} first run codex – 2026-12-01.md', 'runs/{run} first run codex – 2026-12-01.html'], who: 'Надя в Codex (точно так же в Claude Code)', gate: 'точка A – ответ лежит в папке; точка B – пара нашла каждую цифру строкой в источнике',
+      run: 'codex "прочитай AGENTS.md и карточку задачи. один прогон, ответ в runs/, назови путь"', got: 'три цифры с пометкой «измерено» и строкой входов; решение для CEO – честный пробел: во входах нет владельца data boundaries', phase: 'p07', art: 'runs/{run} first run codex – 2026-12-01.html',
       quote: '«Сообщение агента «готово» еще не показывает, что файл появился там, где вы ожидали, и содержит нужный текст.»' },
     'process-map': { w: 1, name: 'process-map', title: 'карта процесса', desc: 'карта из пяти полей: шаг, кто делает, что агенту, где «да» человека, цифра', use: 'процесс описан карточкой и нужен маршрут шагов на одну страницу',
-      ins: ['processes/{process} weekly sales report.md', 'runs/{run} first run codex – 2026-12-01.md'], outs: ['processes/{map} sales report five fields.md', 'processes/{map} sales report five fields.html'], who: 'тройка на воркшопе ср 02.12, ведёт команда AI Mindset', gate: 'на карте отмечена хотя бы одна точка «да» человека, у цифры есть «было»',
-      run: 'claude -p "по processes/ заполни карту из пяти полей; цвет шага: сам, готовит, человек"', got: 'четыре шага в три цвета, первый шаг агенту – выгрузка; в субботу тройка нашла вторую точку «да»', phase: 'p08', art: 'processes/{map} sales report five fields.html' },
-    '1c-export': { w: 2, name: '1c-export', title: 'загрузчик', desc: 'выгрузка продаж из 1С за прошлую неделю в raw/', use: 'понедельник 09:00 или «выгрузи продажи за неделю»',
-      ins: ['tools/{tool} 1c export.md'], outs: ['raw/{raw} 1c sales export – 2026-12-07.csv'], who: 'рутина пн 09:00', gate: '1С только на чтение: [[{rule} 1c read only]]; строк не меньше прошлой недели минус 20%',
-      run: 'claude -p "по skills/{skill} 1c-export.md выгрузи неделю 49"', got: 'четыре строки каналов в raw/, строка в журнале: «выгружено 4 строки»', phase: 'p12', guest: 'lab/{person} Daniil Kravtsov.md', gnote: 'пт 11.12: откуда агенту брать данные компании' },
-    'reconcile': { w: 2, name: 'reconcile', title: 'сверщик', desc: 'сверка выгрузки с прошлой неделей и кассой, список расхождений', use: 'после 1c-export, до черновика отчёта',
-      ins: ['raw/{raw} 1c sales export – 2026-12-07.csv', 'raw/{raw} 1c sales export – 2026-11-23.csv', 'gates/{gate} reconcile before draft.md'], outs: ['notes/{check} reconcile – 2026-12-07.md'], who: 'строка загрузчика в журнале', gate: 'расхождение больше 2% – «стоп», список уходит бухгалтеру',
-      run: 'claude -p "по skills/{skill} reconcile.md сверь неделю 49 с прошлой и кассой"', got: 'два расхождения с цифрой и файлом, статус «сверено с замечаниями»', phase: 'p12' },
-    'report-draft': { w: 2, name: 'report-draft', title: 'автор', desc: 'черновик отчёта собственнику: три цифры и одно «почему»', use: 'в журнале есть строка «сверено»',
-      ins: ['notes/{check} reconcile – 2026-12-07.md', 'rules/{rule} numbers marked.md', 'processes/{process} weekly sales report.md'], outs: ['drafts/{draft} owner report – 2026-12-07.md'], who: 'строка «сверено» в журнале', gate: 'гейт «сверка до черновика»; ничего не отправлять: [[{gate} owner sends report]]',
-      run: 'claude -p "по skills/{skill} report-draft.md черновик за неделю 49, все цифры с пометкой"', got: 'выручка 98% к плану, маржа региона −8%, возвраты −23%, «почему» с пометкой «оценка»', phase: 'p12' },
+      ins: ['processes/{process} weekly launch update.md', 'runs/{run} first run codex – 2026-12-01.md'], outs: ['processes/{map} launch update five fields.md', 'processes/{map} launch update five fields.html'], who: 'тройка на воркшопе ср 02.12, ведёт команда AI Mindset', gate: 'на карте отмечена хотя бы одна точка «да» человека, у цифры есть «было»',
+      run: 'claude -p "по processes/ заполни карту из пяти полей; цвет шага: сам, готовит, человек"', got: 'четыре шага в три цвета, первый шаг агенту – сбор входов; в субботу тройка нашла вторую точку «да»', phase: 'p08', art: 'processes/{map} launch update five fields.html' },
+    'collect-inputs': { w: 2, name: 'collect-inputs', title: 'загрузчик', desc: 'сбор входов недели от Engineering, Sales и Customer Success в raw/', use: 'понедельник 09:00 или «собери входы за неделю»',
+      ins: ['tools/{tool} team inputs.md'], outs: ['raw/{raw} weekly inputs – 2026-12-07.csv'], who: 'рутина пн 09:00', gate: 'источники только на чтение, без имён клиентов: [[{rule} sources read only]]; все пять источников на месте',
+      run: 'claude -p "по skills/{skill} collect-inputs.md выгрузи неделю 49"', got: 'четыре строки каналов в raw/, строка в журнале: «выгружено 4 строки»', phase: 'p12', guest: 'lab/{person} Daniil Kravtsov.md', gnote: 'пт 11.12: откуда агенту брать данные компании' },
+    'reconcile': { w: 2, name: 'reconcile', title: 'сверщик', desc: 'сверка входов с утверждённой целью и прошлыми решениями, список конфликтов', use: 'после collect-inputs, до черновика отчёта',
+      ins: ['raw/{raw} weekly inputs – 2026-12-07.csv', 'raw/{raw} weekly inputs – 2026-11-23.csv', 'gates/{gate} reconcile before draft.md'], outs: ['notes/{check} reconcile – 2026-12-07.md'], who: 'строка загрузчика в журнале', gate: 'конфликт, пропуск входа или имя клиента – «стоп», список уходит человеку',
+      run: 'claude -p "по skills/{skill} reconcile.md сверь неделю 49 с утверждённой целью"', got: 'два конфликта с цитатой и файлом, статус «сверено с замечаниями»', phase: 'p12' },
+    'report-draft': { w: 2, name: 'report-draft', title: 'автор', desc: 'черновик отчёта CEO: три цифры к цели, риски и одно решение', use: 'в журнале есть строка «сверено»',
+      ins: ['notes/{check} reconcile – 2026-12-07.md', 'rules/{rule} numbers marked.md', 'processes/{process} weekly launch update.md'], outs: ['drafts/{draft} ceo update – 2026-12-07.md'], who: 'строка «сверено» в журнале', gate: 'гейт «сверка до черновика»; ничего не отправлять: [[{gate} owner sends report]]',
+      run: 'claude -p "по skills/{skill} report-draft.md черновик за неделю 49, все цифры с пометкой"', got: 'демо 4 из 5, пилотные запросы 2 из 3, сценарии 2 из 3; решение для CEO: владелец data boundaries', phase: 'p12' },
     'report-critic': { w: 2, name: 'report-critic', title: 'критик', desc: 'проверка черновика по рубрике до владельца процесса', use: 'сразу после report-draft',
-      ins: ['drafts/{draft} owner report – 2026-12-07.md', 'evals/{eval} report rubric.md'], outs: ['evals/{eval} report run – 2026-12-07.md'], who: 'сразу после автора', gate: 'ниже 8 из 10 – назад автору с одной правкой',
-      run: 'codex "по skills/{skill} report-critic.md оцени черновик недели 49 по рубрике"', got: 'счёт 9/10, правка: у «почему» пометка «оценка»', phase: 'p12', guest: 'lab/{person} Vitaly Kleban.md', gnote: 'ср 09.12: свои evals и прогон личного контура' },
-    'personal-dash': { w: 2, name: 'personal-dash', title: 'личный дашборд', desc: 'один файл дня аналитика и три вида: утро, неделя, отчёт', use: 'утро аналитика: «что сегодня, что ждёт человека, что сломалось»',
-      ins: ['notes/{page} analyst day.md'], outs: ['notes/{page} analyst day.html'], who: 'аналитик каждое утро', gate: 'дашборд только читает: ничего не отправляет и не правит источник',
-      run: 'claude -p "прочитай notes/{page} analyst day.md и обнови три вида дашборда"', got: 'утро: три дела и одно «да» до 10:00 · неделя по дням · отчёт с пометками', phase: 'p12', art: 'notes/{page} analyst day.html' },
+      ins: ['drafts/{draft} ceo update – 2026-12-07.md', 'evals/{eval} report rubric.md'], outs: ['evals/{eval} report run – 2026-12-07.md'], who: 'сразу после автора', gate: 'ниже 8 из 10 – назад автору с одной правкой',
+      run: 'codex "по skills/{skill} report-critic.md оцени черновик недели 49 по рубрике"', got: 'hard gates G1–G4 пройдены, счёт 9/10, правка: у риска пометка «оценка»', phase: 'p12', guest: 'lab/{person} Vitaly Kleban.md', gnote: 'ср 09.12: свои evals и прогон личного контура' },
+    'personal-dash': { w: 2, name: 'personal-dash', title: 'личный дашборд', desc: 'один файл дня Нади и три вида: утро, неделя, отчёт', use: 'утро Нади: «что сегодня, что ждёт человека, что сломалось»',
+      ins: ['notes/{page} lead day.md'], outs: ['notes/{page} lead day.html'], who: 'Надя каждое утро', gate: 'дашборд только читает: ничего не отправляет и не правит источник',
+      run: 'claude -p "прочитай notes/{page} lead day.md и обнови три вида дашборда"', got: 'утро: три дела и одно «да» до 10:00 · неделя по дням · отчёт с пометками', phase: 'p12', art: 'notes/{page} lead day.html' },
     'lanes': { w: 3, name: 'lanes', title: 'полосы агентов', desc: 'загрузчик → сверщик → автор → критик через файлы и гейты', use: 'процесс повторяется каждую неделю и у шагов разные руки',
-      ins: ['AGENTS.md', 'skills/{skill} 1c-export.md', 'skills/{skill} reconcile.md', 'skills/{skill} report-draft.md', 'skills/{skill} report-critic.md'], outs: ['drafts/{draft} owner report – 2026-12-07.md', 'evals/{eval} report run – 2026-12-07.md'], who: 'рутина пн 09:00, полосы друг за другом', gate: 'каждая полоса ждёт строку предыдущей в журнале; человек говорит «да» в одной точке',
+      ins: ['AGENTS.md', 'skills/{skill} collect-inputs.md', 'skills/{skill} reconcile.md', 'skills/{skill} report-draft.md', 'skills/{skill} report-critic.md'], outs: ['drafts/{draft} ceo update – 2026-12-07.md', 'evals/{eval} report run – 2026-12-07.md'], who: 'рутина пн 09:00, полосы друг за другом', gate: 'каждая полоса ждёт строку предыдущей в журнале; человек говорит «да» в одной точке',
       run: 'claude -p "запусти рутину по routines/: четыре полосы, каждая ждёт строку предыдущей в журнале"', got: 'четыре полосы за 40 минут, черновик 9/10 ждёт «да» владельца', phase: 'p13', guest: 'lab/{person} Vladimir Gusev.md', gnote: 'пт 18.12: много моделей в одной рабочей системе – своя модель на полосу' },
     'guardrails': { w: 3, name: 'guardrails', title: 'гейты и подпись человека', desc: 'проверки до передачи дальше: правило с остановкой и подпись под решением агента', use: 'агент передаёт результат человеку или другому агенту',
       ins: ['gates/{gate} reconcile before draft.md', 'gates/{gate} owner sends report.md', 'evals/{eval} report rubric.md'], outs: ['decisions/{decision} report approved – 2026-12-07.md'], who: 'любая полоса перед передачей', gate: 'без сверки нет черновика, без «да» нет отправки',
       run: 'claude -p "проверь черновик недели 49 по gates/ и рубрике, запиши решение"', got: '«да» владельца 09:52, решение записано файлом с датой', phase: 'p14', guest: 'lab/{person} Dmitry Buykin.md', gnote: 'ср 16.12: guardrails, эвалы и петли с экспертами' },
     'routine-log': { w: 3, name: 'routine-log', title: 'рутина и журнал', desc: 'расписание запуска и строка журнала на каждый запуск', use: 'процесс идёт сам по расписанию, а человеку нужна видимость',
       ins: ['routines/{routine} monday report.md'], outs: ['logs/{log} report runs.md', 'logs/{log} report runs.html'], who: 'расписание пн 09:00', gate: 'файл STOP в корне пропускает запуск; «стоп» пишется строкой, как и «ok»',
-      run: 'cat routines/{routine}\\ monday\\ report.md  # пн 09:00, четыре полосы', got: '07.12 ok · 14.12 стоп: касса не сошлась, автор не начал · 21.12 ok', phase: 'p14', art: 'logs/{log} report runs.html' },
-    'was-plan-fact': { w: 3, name: 'was-plan-fact', title: 'было · план · факт', desc: 'дашборд процесса для собственника: было, план и факт на одной странице', use: 'нужно показать эффект процесса цифрой: Demo Day, разговор с собственником',
-      ins: ['logs/{log} report runs.md', 'processes/{map} sales report five fields.md'], outs: ['dashboards/{dashboard} process was plan fact.md', 'dashboards/{dashboard} process was plan fact.html'], who: 'владелец процесса к Demo Day 21.12', gate: 'у каждой цифры пометка «измерено» или «оценка»; деньги считает сама компания',
-      run: 'claude -p "по журналу и карте заполни строку «факт» за неделю 3"', got: '4 ч → 1 ч 10 мин в неделю, ошибок до собственника 0, отчёт к 09:40', phase: 'p15', art: 'dashboards/{dashboard} process was plan fact.html' },
+      run: 'cat routines/{routine}\\ monday\\ report.md  # пн 09:00, четыре полосы', got: '07.12 ok · 14.12 стоп: имя клиента во входах, автор не начал · 21.12 ok', phase: 'p14', art: 'logs/{log} report runs.html' },
+    'was-plan-fact': { w: 3, name: 'was-plan-fact', title: 'было · план · факт', desc: 'дашборд процесса для CEO: было, план и факт на одной странице', use: 'нужно показать эффект процесса цифрой: Demo Day, разговор с CEO',
+      ins: ['logs/{log} report runs.md', 'processes/{map} launch update five fields.md'], outs: ['dashboards/{dashboard} process was plan fact.md', 'dashboards/{dashboard} process was plan fact.html'], who: 'владелец процесса к Demo Day 21.12', gate: 'у каждой цифры пометка «измерено» или «оценка»; деньги считает сама компания',
+      run: 'claude -p "по журналу и карте заполни строку «факт» за неделю 3"', got: '4 ч → 1 ч 10 мин в неделю, неподтверждённых фактов до CEO 0, отчёт к 09:40', phase: 'p15', art: 'dashboards/{dashboard} process was plan fact.html' },
   };
   const ARTS = [
-    { path: 'runs/{run} first run codex – 2026-12-01.html', title: 'черновик отчёта «Кедра»', phase: 'p07' },
-    { path: 'processes/{map} sales report five fields.html', title: 'карточка процесса и карта', phase: 'p08' },
-    { path: 'notes/{page} analyst day.html', title: 'личный дашборд · утро · неделя · отчёт', phase: 'p12' },
+    { path: 'runs/{run} first run codex – 2026-12-01.html', title: 'черновик отчёта ACME Labs', phase: 'p07' },
+    { path: 'processes/{map} launch update five fields.html', title: 'карточка процесса и карта', phase: 'p08' },
+    { path: 'notes/{page} lead day.html', title: 'личный дашборд · утро · неделя · отчёт', phase: 'p12' },
     { path: 'logs/{log} report runs.html', title: 'журнал запусков', phase: 'p14' },
     { path: 'dashboards/{dashboard} process was plan fact.html', title: 'дашборд замера · было · план · факт', phase: 'p15' },
   ];
@@ -167,20 +167,20 @@ description: "${esc(k.desc)}. Use when ${esc(k.use)}"
 
   // ---------- agents: who calls them, what they read and write (demonstration, nothing runs) ----------
   const AGENTS = [
-    { id: 'no-rules', title: 'агент без правил', glyph: '?', stage: 1, phase: 'p01', who: 'аналитик: «сделай отчёт за неделю»', tone: 'orange',
-      reads: ['raw/{raw} owner report – 2026-11-23.md', 'raw/{raw} last month report – 2026-10-26.md', 'raw/{raw} 1c sales export – 2026-11-23.csv', 'context/{context} systems.md'],
-      writes: ['runs/{run} agent without rules – 2026-11-30.md'], log: 'взял октябрьский отчёт вместо выгрузки недели: 5,9 млн без источника', what: 'так начинает почти каждая папка: файлы как есть, задача одной фразой' },
-    { id: 'personal', title: 'личный агент · Codex', glyph: '●', stage: 1, phase: 'p07', who: 'аналитик по карточке задачи Дениса', tone: 'accent',
-      reads: ['AGENTS.md', 'tasks/{task} weekly numbers card – 2026-12-01.md', 'raw/{raw} 1c sales export – 2026-11-23.csv'],
-      writes: ['runs/{run} first run codex – 2026-12-01.md'], log: 'три цифры недели, каждая строкой в выгрузке; «почему» оставлено человеку · точка A', what: 'одно поручение, один разрешённый источник, ответ в runs/' },
-    { id: 'loader', lane: 'loader', title: 'загрузчик', glyph: '●', stage: 3, skill: '1c-export', who: 'рутина пн 09:00', tone: 'accent',
-      reads: ['tools/{tool} 1c export.md', 'skills/{skill} 1c-export.md'], writes: ['raw/{raw} 1c sales export – 2026-12-07.csv'], log: 'выгрузка недели 49 в raw/, 1С только на чтение', what: 'выгружает неделю из 1С' },
+    { id: 'no-rules', title: 'агент без правил', glyph: '?', stage: 1, phase: 'p01', who: 'Надя: «сделай отчёт для CEO за неделю»', tone: 'orange',
+      reads: ['raw/{raw} ceo update – 2026-11-23.md', 'raw/{raw} last month report – 2026-10-26.md', 'raw/{raw} weekly inputs – 2026-11-23.csv', 'context/{context} systems.md'],
+      writes: ['runs/{run} agent without rules – 2026-11-30.md'], log: 'взял октябрьский отчёт вместо входов недели: «1 из 5» без источника и неутверждённая дата', what: 'так начинает почти каждая папка: файлы как есть, задача одной фразой' },
+    { id: 'personal', title: 'личный агент · Codex', glyph: '●', stage: 1, phase: 'p07', who: 'Надя по карточке задачи Дениса', tone: 'accent',
+      reads: ['AGENTS.md', 'tasks/{task} weekly numbers card – 2026-12-01.md', 'raw/{raw} weekly inputs – 2026-11-23.csv'],
+      writes: ['runs/{run} first run codex – 2026-12-01.md'], log: 'три цифры недели, каждая строкой во входах; решение для CEO оставлено человеку · точка A', what: 'одно поручение, один разрешённый источник, ответ в runs/' },
+    { id: 'loader', lane: 'loader', title: 'загрузчик', glyph: '●', stage: 3, skill: 'collect-inputs', who: 'рутина пн 09:00', tone: 'accent',
+      reads: ['tools/{tool} team inputs.md', 'skills/{skill} collect-inputs.md'], writes: ['raw/{raw} weekly inputs – 2026-12-07.csv'], log: 'входы недели 49 в raw/, источники только на чтение', what: 'собирает входы команд за неделю' },
     { id: 'reconciler', lane: 'reconciler', title: 'сверщик', glyph: '●', stage: 3, skill: 'reconcile', who: 'после строки загрузчика в журнале', tone: 'accent',
-      reads: ['raw/{raw} 1c sales export – 2026-12-07.csv', 'raw/{raw} 1c sales export – 2026-11-23.csv', 'gates/{gate} reconcile before draft.md'], writes: ['notes/{check} reconcile – 2026-12-07.md'], log: '2 расхождения ушли бухгалтеру; стоп, если больше порога', what: 'сверяет с прошлой неделей и кассой' },
+      reads: ['raw/{raw} weekly inputs – 2026-12-07.csv', 'raw/{raw} weekly inputs – 2026-11-23.csv', 'gates/{gate} reconcile before draft.md'], writes: ['notes/{check} reconcile – 2026-12-07.md'], log: '2 конфликта ушли Engineering Lead; стоп при конфликте или имени клиента', what: 'сверяет с утверждённой целью и прошлыми решениями' },
     { id: 'author', lane: 'author', title: 'автор', glyph: '●', stage: 3, skill: 'report-draft', who: 'после строки «сверено»', tone: 'accent',
-      reads: ['notes/{check} reconcile – 2026-12-07.md', 'rules/{rule} numbers marked.md', 'processes/{process} weekly sales report.md'], writes: ['drafts/{draft} owner report – 2026-12-07.md'], log: 'черновик: три цифры и «почему», ничего не отправлено', what: 'пишет черновик отчёта' },
+      reads: ['notes/{check} reconcile – 2026-12-07.md', 'rules/{rule} numbers marked.md', 'processes/{process} weekly launch update.md'], writes: ['drafts/{draft} ceo update – 2026-12-07.md'], log: 'черновик: три цифры, риск и решение для CEO, ничего не отправлено', what: 'пишет черновик отчёта' },
     { id: 'critic', lane: 'critic', title: 'критик', glyph: '●', stage: 3, skill: 'report-critic', who: 'сразу после автора, до владельца процесса', tone: 'violet',
-      reads: ['drafts/{draft} owner report – 2026-12-07.md', 'evals/{eval} report rubric.md'], writes: ['evals/{eval} report run – 2026-12-07.md'], log: 'прогон по рубрике: 9/10, черновик уходит руководителю продаж', what: 'проверяет черновик по рубрике' },
+      reads: ['drafts/{draft} ceo update – 2026-12-07.md', 'evals/{eval} report rubric.md'], writes: ['evals/{eval} report run – 2026-12-07.md'], log: 'прогон по рубрике: 9/10, черновик уходит Наде', what: 'проверяет черновик по рубрике' },
   ];
   const agentById = (id) => AGENTS.find((a) => a.id === id || a.lane === id);
   const CALLS = []; // the call log of this page
@@ -290,9 +290,9 @@ description: "${esc(k.desc)}. Use when ${esc(k.use)}"
   function anketaCard() {
     if (!SC) return;
     const has = H.S.files.has('company.md');
-    H.openCard('◉ Кедр · анкета компании', 'пример: компания вымышлена, цифры – оценка',
+    H.openCard('◉ ACME Labs · анкета компании', 'пример: компания вымышлена, цифры – оценка',
       `<dl class="why qa">${SC.questions.map((q) => row(q.q, esc(SC.answers[q.key] || ''))).join('')}</dl>
-      <div class="cls">${has ? '<a class="cl" data-p="company.md">● company.md</a>' : '<span class="cl off">● company.md · фаза 05</span>'}${fileLink('processes/{process} weekly sales report.md')}${fileLink('context/{context} who calls the process.md')}</div>
+      <div class="cls">${has ? '<a class="cl" data-p="company.md">● company.md</a>' : '<span class="cl off">● company.md · фаза 05</span>'}${fileLink('processes/{process} weekly launch update.md')}${fileLink('context/{context} who calls the process.md')}</div>
       <p class="cap">анкета – восемь вопросов фазы 05 «анкета компании». свою компанию: перепиши <code>kit/answers.json</code> и собери папку <code>bin/new.sh ~/company</code></p>`);
   }
   function planCard() {
@@ -339,7 +339,7 @@ description: "${esc(k.desc)}. Use when ${esc(k.use)}"
     const by = (n) => SC.phases.filter((p) => p.stage === n);
     box.innerHTML = `<p class="d-lead">харнес зарождается по фазам: у каждой фазы появляется принцип. сначала порядок в папке, потом компания и процесс, потом люди и агенты.</p>
       ${A4.STAGES.map((s) => { const ps = by(s.n); if (!ps.length) return ''; return `<h4 class="c-${s.c}">${A4.isOpen(s.n) ? '' : lock}${s.n} · ${esc(s.name)}</h4><ol class="pr-l">${ps.map((p) => `<li data-ph="${A4.isOpen(s.n) ? p.id : ''}"><b>${phaseNo(p.id)}</b><span>${esc(p.principle || '')}</span><small>${esc(p.title)}</small></li>`).join('')}</ol>`; }).join('')}
-      <h4>люди</h4><p>роли процесса (руководитель продаж – owner, аналитик, собственник, бухгалтер) появляются в фазах 06 и 09; люди лабы – в фазе 10. каждый файл человека: имя, роль, с чем к нему идти.</p>
+      <h4>люди</h4><p>роли процесса (Надя Орлова – owner, Product Manager, CEO, Engineering Lead) появляются в фазах 06 и 09; люди лабы – в фазе 10. каждый файл человека: имя, роль, с чем к нему идти.</p>
       <h4>система</h4><p>папка = раздел; <code>AGENTS.md</code> читают Claude Code и Codex; скиллы – файлы в <code>skills/</code>; агенты работают полосами через файлы и гейты; журнал – строка на каждый запуск.</p>
       <h4>нейминг</h4><p><code>{тип} суть – YYYY-MM-DD.md</code>: имя по-английски, текст по-русски, дата в конце. фаза 03 переименовывает файлы на глазах; проверка на реальном списке – раздел «нейминг» ниже.</p>`;
   }
@@ -351,7 +351,7 @@ description: "${esc(k.desc)}. Use when ${esc(k.use)}"
     const ph = phases[i];
     const n = phases.length;
     const dots = phases.map((p, k) => `<i class="${k < i ? 'd' : k === i ? 'c' : ''}" title="${esc(p.title)}"></i>`).join('');
-    if (!ph) return `<div class="sc-top"><span>шаг 0 из ${n} · контур выбран: стадия 1</span><span class="dots">${dots}</span></div><div class="sc-cols"><div class="sc-l"><h4>пустая папка «Кедра»</h4><p>клик по правому краю графа или <kbd>→</kbd> проигрывает следующую фазу и останавливается на подписи. левый край – шаг назад.</p></div></div>`;
+    if (!ph) return `<div class="sc-top"><span>шаг 0 из ${n} · контур выбран: стадия 1</span><span class="dots">${dots}</span></div><div class="sc-cols"><div class="sc-l"><h4>пустая папка ACME Labs</h4><p>клик по правому краю графа или <kbd>→</kbd> проигрывает следующую фазу и останавливается на подписи. левый край – шаг назад.</p></div></div>`;
     const files = [...((H.phaseFiles || {})[ph.id] || [])].map((p) => finalName(p));
     const ren = (D.renames[ph.id] || []);
     const naming = ren.length && ren.some(([a, b]) => /\{/.test(b));
@@ -370,7 +370,7 @@ description: "${esc(k.desc)}. Use when ${esc(k.use)}"
     p01: () => '<div class="sc-act"><button type="button" class="go" data-call="no-rules">показать, как агент путается →</button></div>',
     p06: () => '<div class="sc-act"><button type="button" data-agent="personal">кто вызывает · агент сейчас</button><button type="button" data-plan>агенты по стадиям</button></div>',
     p07: () => '<div class="sc-act"><button type="button" class="go" data-call="personal">первый запуск на графе →</button><button type="button" data-art="runs/{run} first run codex – 2026-12-01.html">черновик отчёта ▦</button><button type="button" data-skill="first-run">навык · первый запуск</button><button type="button" data-w="1" data-k="1">практика Дениса</button></div>',
-    p08: () => '<div class="sc-act"><button type="button" class="go" data-art="processes/{map} sales report five fields.html">карточка процесса ▦</button><button type="button" data-skill="process-map">навык · карта процесса</button></div>',
+    p08: () => '<div class="sc-act"><button type="button" class="go" data-art="processes/{map} launch update five fields.html">карточка процесса ▦</button><button type="button" data-skill="process-map">навык · карта процесса</button></div>',
     p10: () => '<div class="sc-act"><button type="button" class="go" data-plan>план развития: стадии 2–5 →</button></div>',
   };
   function showStory(html) {
@@ -453,7 +453,7 @@ description: "${esc(k.desc)}. Use when ${esc(k.use)}"
     }
     for (const g of Object.keys(A4.FOLDERS)) if (g && t && hit(`${g}/ ${A4.FOLDERS[g][0]}`)) out.push({ kind: 'card', glyph: '▸', label: `${g}/`, sub: A4.FOLDERS[g][0], hit: '', score: 66, open: () => folderCard(g) });
     for (const a of ARTS) if (t && hit(`${a.title} артефакт дашборд вид`)) out.push({ kind: 'card', glyph: '▦', label: `артефакт · ${a.title}`, sub: `фаза ${phaseNo(a.phase)}`, hit: '', score: 69, open: () => artifactCard(a.path) });
-    if (hit('кедр анкета компании company')) out.push({ kind: 'card', glyph: '◉', label: 'Кедр · анкета компании', sub: 'восемь ответов, пример', hit: '', score: t ? 74 : 0.7, open: anketaCard });
+    if (hit('acme акме анкета компании company')) out.push({ kind: 'card', glyph: '◉', label: 'ACME Labs · анкета компании', sub: 'восемь ответов, пример', hit: '', score: t ? 74 : 0.7, open: anketaCard });
     if (t && hit('план развития стадии харнес')) out.push({ kind: 'card', glyph: '▸', label: 'план развития харнеса', sub: 'стадии 2–5', hit: '', score: 70, open: planCard });
     if (t && hit('практика дениса структура минуты точка карточка')) out.push({ kind: 'card', glyph: '▷', label: 'практика 1 Дениса · структура', sub: 'вт 01.12 · 120 минут', hit: '', score: 71, open: () => weekCard(1, 1) });
     return out;

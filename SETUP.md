@@ -14,10 +14,10 @@ cd ~/company && claude        # или codex
 
 ## своя компания
 
-Анкета – JSON с девятью полями: `name`, `company`, `level`, `process`, `owner`, `now`, `agent`, `human`, `number`. Образец – `kit/answers/kedr.json`.
+Анкета – JSON с девятью полями: `name`, `company`, `level`, `process`, `owner`, `now`, `agent`, `human`, `number`. Образец – `kit/answers/acme.json`.
 
 ```
-cp ~/ain4-harness/kit/answers/kedr.json ~/my.json   # переписать под себя
+cp ~/ain4-harness/kit/answers/acme.json ~/my.json   # переписать под себя
 ~/ain4-harness/bin/new.sh ~/company --answers ~/my.json
 ```
 

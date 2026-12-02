@@ -13,10 +13,10 @@ type: context
 
 | было | стало |
 |---|---|
-| `выгрузка (3).csv` | `raw/{raw} 1c sales export – 2026-11-23.csv` |
-| `Отчет_ФИНАЛ_v2.md` | `raw/{raw} owner report – 2026-11-23.md` |
+| `входы (3).csv` | `raw/{raw} weekly inputs – 2026-11-23.csv` |
+| `Отчет_ФИНАЛ_v2.md` | `raw/{raw} ceo update – 2026-11-23.md` |
 | `отчет_октябрь_старый.md` | `raw/{raw} last month report – 2026-10-26.md` |
-| `голосовое шефа.md` | `raw/{raw} owner voice note – 2026-11-27.md` |
+| `письмо CEO.md` | `raw/{raw} ceo email – 2026-11-27.md` |
 | `где что лежит.md` | `context/{context} systems.md` |
 | `ответ агента.md` | `runs/{run} agent without rules – 2026-11-30.md` |
 | `опись.md` | `notes/{index} raw inventory.md` |

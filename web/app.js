@@ -1,5 +1,5 @@
 /* AIN4 harness · live build (fork of the F26 self-harness engine, itself a fork of ai-mindset-org/marketing-harness)
- * company folder of the example «Кедр»: one weekly process, three weeks = three layers
+ * company folder of the example ACME Labs (Denis Smirnov's practice case): one weekly process, three weeks = three layers
  * replay: plays web/scenario.json (built from kit/ by tools/build-scenario.mjs)
  * live:   polls /api/state of tools/harness-server.mjs; console dispatches claude / codex / sotnik
  */
@@ -84,7 +84,7 @@
   // lanes come from kit/manifest.json (scenario.lanes); these four are the AIN4 example, used before the scenario loads
   let LANE_ORDER = ['loader', 'reconciler', 'author', 'critic'];
   let LANE_META = {
-    loader: { title: 'загрузчик', skill: '1c-export' }, reconciler: { title: 'сверщик', skill: 'reconcile' },
+    loader: { title: 'загрузчик', skill: 'collect-inputs' }, reconciler: { title: 'сверщик', skill: 'reconcile' },
     author: { title: 'автор', skill: 'report-draft' }, critic: { title: 'критик', skill: 'report-critic' },
   };
   const ONTO = [['process', 'процесс'], ['person', 'люди'], ['project', 'проекты'], ['decision', 'решения'], ['meeting', 'встречи'], ['note', 'заметки'], ['source', 'сырьё']];
@@ -1299,7 +1299,7 @@
     const cut = A4 ? (sc.phases.filter((x) => A4.isOpen(x.stage || 1)).pop() || sc.phases[sc.phases.length - 1]).end : sc.duration;
     const files = new Map(); const t0 = Date.now();
     for (const e of sc.events) { if (e.at > cut) break; if (e.type === 'file') files.set(e.path, { path: e.path, content: e.content, t: t0 - (cut - e.at) }); if (e.type === 'rename') { const f = files.get(e.from); files.delete(e.from); files.set(e.to, { path: e.to, content: e.content ?? (f && f.content) ?? '', t: t0 }); } }
-    const h = memDir('company · пример Кедр', [...files.values()]);
+    const h = memDir('company · пример ACME Labs', [...files.values()]);
     await setFolder(h);
   };
   if (qs.get('test') === '1') window.__mh = { setFolder }; // browser tests feed a fake folder handle
@@ -1505,9 +1505,9 @@
 
   // ---------- roles, sessions, commits, history: more kinds of documents in the same side panel ----------
   const ROLE_TASKS = {
-    loader: 'Прочитай AGENTS.md. По скиллу 1c-export положи свежую выгрузку продаж за прошлую неделю в raw/ с датой в имени. Ничего не меняй в 1С: только чтение.',
-    reconciler: 'Прочитай AGENTS.md. По скиллу reconcile сверь выгрузку в raw/ с прошлой неделей и с кассой. Расхождения – списком в notes/ с датой, каждое с цифрой и файлом.',
-    author: 'Прочитай AGENTS.md. По скиллу report-draft собери черновик отчёта собственнику в drafts/ с датой. Только цифры из сверки; если сверка не готова – остановись и скажи.',
+    loader: 'Прочитай AGENTS.md. По скиллу collect-inputs положи входы прошлой недели от Engineering, Sales и Customer Success в raw/ с датой в имени, без имён клиентов. Источники только на чтение.',
+    reconciler: 'Прочитай AGENTS.md. По скиллу reconcile сверь входы в raw/ с утверждённой целью и прошлыми решениями. Конфликты – списком в notes/ с датой, каждый с цитатой и файлом.',
+    author: 'Прочитай AGENTS.md. По скиллу report-draft собери черновик отчёта CEO в drafts/ с датой. Только цифры из сверки; если сверка не готова – остановись и скажи.',
     critic: 'Прочитай AGENTS.md и evals/{eval} report rubric.md. Проверь черновик в drafts/ по рубрике, запиши прогон в evals/ с датой и счётом. Отчёт не отправляй: это делает владелец процесса.',
   };
   const NEEDS = {};
@@ -1773,7 +1773,7 @@
   // ---------- stage 1 · the first step: five things the week «мир» leaves in the folder ----------
   const FIRST = [
     ['рабочая папка', 'README, AGENTS.md, CLAUDE.md → @AGENTS.md', (f) => f.path === 'AGENTS.md'],
-    ['источник', 'одна выгрузка 1С, сырьё не правим', (f) => f.path.startsWith('raw/')],
+    ['источник', 'одни входы недели, сырьё не правим', (f) => f.path.startsWith('raw/')],
     ['карточка задачи', 'кому и когда, в каком виде, источник, критерий', (f) => f.path.startsWith('tasks/')],
     ['первый запуск', 'Codex, один источник, ответ в runs/', (f) => f.path.startsWith('runs/')],
     ['карточка процесса', 'домашка Степана: зоны агента и людей, цифры', (f) => /^processes\/\{process\}/.test(f.path)],
@@ -1802,7 +1802,7 @@
     const sig = paths.join('|');
     if (!force && sig === namingSig) return;
     namingSig = sig;
-    const src = FSA ? `твоя папка «${FSA.name}» в браузере: правило проверяет её файлы` : SESSION ? `папка ${SESSION.name} на этом компьютере` : TEAM ? 'папка команды из git' : 'набор «Кедр»: файлы, которые сейчас на графе. в Local здесь будут твои';
+    const src = FSA ? `твоя папка «${FSA.name}» в браузере: правило проверяет её файлы` : SESSION ? `папка ${SESSION.name} на этом компьютере` : TEAM ? 'папка команды из git' : 'набор ACME Labs: файлы, которые сейчас на графе. в Local здесь будут твои';
     box.innerHTML = A4.namingHtml(paths, src);
   }
   $('namingBox').addEventListener('click', (e) => { const li = e.target.closest('li[data-p]'); if (li && S.files.has(li.dataset.p)) openPreview(li.dataset.p); });

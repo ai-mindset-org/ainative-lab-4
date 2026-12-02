@@ -70,6 +70,6 @@
   setInterval(paint, 400); paint();
 
   // ---------- shorter top and dossier ----------
-  const qa = document.querySelector('#anketaP h2 span'); if (qa) qa.textContent = '04 · компания · пример «Кедр»';
+  const qa = document.querySelector('#anketaP h2 span'); if (qa) qa.textContent = '04 · компания · пример ACME Labs';
   const dossier = document.querySelector('#dashP h2 span'); if (dossier) dossier.textContent = '06 · лаба';
 })();

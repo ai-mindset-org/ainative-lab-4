@@ -11,4 +11,4 @@ type: note
 - четыре цифры, одна измерена, три оценены
 - главный вопрос на среду: где человек говорит «да»
 
-Связи: [[{process} weekly sales report]]
+Связи: [[{process} weekly launch update]]

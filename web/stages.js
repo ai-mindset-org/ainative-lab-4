@@ -126,9 +126,9 @@
     ['пт', 'было 6 часов, ожидали 1 час, подтверждено 2 часа; система предлагает поднять порог'],
   ];
   function stepanHtml() {
-    const kedr = 1;
+    const acme = 1;
     return `<p class="d-lead">агент = модель + обвязка. <b>модель у всех одна, обвязка ваша.</b> харнес папки и есть обвязка одного процесса.</p>
-      <div class="d-scale">${STAGES.map((s) => `<div class="c-${s.c}${isOpen(s.n) ? '' : ' lock'}"><i>${s.n}</i><b>${esc(s.name)}</b><small>общее: ${esc(s.common)}</small>${s.n === kedr ? '<em>Кедр 1 → 2</em>' : ''}</div>`).join('')}</div>
+      <div class="d-scale">${STAGES.map((s) => `<div class="c-${s.c}${isOpen(s.n) ? '' : ' lock'}"><i>${s.n}</i><b>${esc(s.name)}</b><small>общее: ${esc(s.common)}</small>${s.n === acme ? '<em>ACME 1 → 2</em>' : ''}</div>`).join('')}</div>
       <p class="cap">уровень определяется тем, что в компании общее · опрос зала 30.11: в среднем около 2,5 (оценка Степана на слух)</p>
       <h4>пять слоёв харнеса ↔ словарь Степана</h4>
       <table class="d-t"><tr><th>слой</th><th>у Степана</th><th>ст.</th></tr>${HARNESS.map(([a, b, n, f]) => `<tr title="${esc(f)}"><td><b>${esc(a)}</b><small>${esc(f)}</small></td><td>${esc(b)}</td><td><span class="dot c-${STAGES[n - 1].c}">${n}</span></td></tr>`).join('')}</table>
@@ -190,7 +190,7 @@
   const FOLDERS = {
     '': ['точки входа: агент читает их первыми', 'AGENTS.md · CLAUDE.md → @AGENTS.md · company.md', 1],
     context: ['сетап, уровни шкалы, системы компании', '{context} суть.md', 1],
-    raw: ['сырьё как есть: выгрузки, письма, голосовые. не правим', '{raw} суть – YYYY-MM-DD.csv', 1],
+    raw: ['сырьё как есть: входы команд, письма, заметки. не правим', '{raw} суть – YYYY-MM-DD.csv', 1],
     notes: ['разобранное: опись, сверки, страницы результата', '{index} · {check} · {page} суть – дата.md', 1],
     tasks: ['карточка задачи из четырёх полей, критерий до запуска', '{task} суть – YYYY-MM-DD.md', 1],
     runs: ['запуски агента: поручение, ответ, журнал чтения', '{run} суть – YYYY-MM-DD.md', 1],

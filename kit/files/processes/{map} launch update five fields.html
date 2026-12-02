@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>личный дашборд аналитика</title><style>
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>карточка процесса · еженедельный отчёт о запуске</title><style>
 :root{--ink:#17181a;--mut:#6b6c68;--hair:#dcdad2;--bg:#f7f6f1;--card:#fff;--acc:#1f8fc4;--vio:#7a5cff;--ora:#e07a1f;--grn:#1d9f72;--red:#d2453b}
 *{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 ui-sans-serif,-apple-system,"Segoe UI",sans-serif}
 .w{padding:18px 18px 22px;max-width:760px;margin:0 auto}.hd{display:flex;justify-content:space-between;gap:10px;align-items:baseline;border-bottom:1px solid var(--ink);padding-bottom:8px;margin-bottom:14px}
@@ -15,10 +15,13 @@ table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}th,td{te
 .row{display:grid;grid-template-columns:150px 1fr;gap:10px;align-items:center;margin:12px 0}.bars{display:grid;gap:4px}.bar{height:16px;border-radius:4px;background:var(--hair);position:relative}.bar i{position:absolute;inset:0 auto 0 0;border-radius:4px;background:var(--c)}.bar em{position:absolute;right:6px;top:0;font:11px/16px ui-monospace,Menlo,monospace;font-style:normal;color:var(--ink)}
 .ft{margin-top:14px;padding-top:8px;border-top:1px solid var(--hair)}ul{margin:6px 0;padding-left:18px}li{margin:3px 0}
 @media (prefers-reduced-motion:no-preference){.bar i{animation:g .9s cubic-bezier(.2,.8,.2,1) both}@keyframes g{from{width:0!important}}}
-</style></head><body><div class="w"><div class="hd"><b>личный дашборд аналитика</b><span>вид · один источник · три вида</span></div>
-<div class="tabs" role="tablist"><button class="on" data-v="m">утро</button><button data-v="w">неделя</button><button data-v="r">отчёт</button></div>
-<div class="v on" id="m"><div class="k"><div class="kc"><i>сегодня</i><b>3</b>выгрузка · сверка · черновик</div><div class="kc"><i>ждёт человека</i><b>1</b>«да» на черновике до 10:00</div><div class="kc"><i>сломалось</i><b class="ok">0</b>журнал чистый</div></div>
-<ul><li>09:00 рутина: 1c-export → reconcile → report-draft → report-critic</li><li>09:40 черновик в drafts/, счёт критика 9/10</li><li>10:00 «да» руководителя продаж и отправка руками</li></ul></div>
-<div class="v" id="w"><div class="days"><div><b>пн</b>отчёт · ok</div><div><b>вт</b>правило из наблюдения</div><div><b>ср</b>эвалы 9/10</div><div><b>чт</b>расхождения</div><div><b>пт</b>гость: данные</div><div><b>сб</b>office hours</div><div><b>вс</b>–</div></div></div>
-<div class="v" id="r"><table><tr><th>цифра</th><th>значение</th><th>пометка</th></tr><tr><td>выручка к плану</td><td>6,36 млн / 6,5 · 98%</td><td><span class="tag m">измерено</span></td></tr><tr><td>маржа регион</td><td>−8% к прошлой неделе</td><td><span class="tag m">измерено</span></td></tr><tr><td>возвраты</td><td>78 тыс · −23%</td><td><span class="tag m">измерено</span></td></tr><tr><td>почему</td><td>перенос закупки двух клиентов</td><td><span class="tag e">оценка</span></td></tr></table></div>
-<p class="mono">источник: <span>notes/{page} analyst day.md</span> · три вида читают одну таблицу</p><p class="ft mono">пример · компания «Кедр» вымышлена, цифры – оценка</p></div><script>document.querySelectorAll('.tabs button').forEach(function(b){b.onclick=function(){document.querySelectorAll('.tabs button,.v').forEach(function(x){x.classList.remove('on')});b.classList.add('on');document.getElementById(b.dataset.v).classList.add('on')}})</script></body></html>
+</style></head><body><div class="w"><div class="hd"><b>карточка процесса · еженедельный отчёт о запуске</b><span>вид · воркшоп ср 02.12</span></div>
+<table><tr><th>процесс</th><th>владелец</th><th>вызывает</th><th>получатель</th></tr>
+<tr><td>отчёт о запуске AI Workspace Layer</td><td>Надя Орлова</td><td>пн 09:00, Надя</td><td>CEO, пн к 10:00</td></tr></table>
+<p class="mono" style="margin-top:14px">карта из пяти полей · цвет шага по Степану</p>
+<table><tr><th>шаг</th><th>кто делает</th><th>что отдано агенту</th><th>где «да» человека</th><th>цифра до → после</th></tr>
+<tr class="c1"><td>сбор входов</td><td>агент сам</td><td>входы недели</td><td>–</td><td>30 мин → 2 мин</td></tr>
+<tr class="c2"><td>свод и сверка</td><td>агент готовит</td><td>свод, список конфликтов</td><td>Engineering Lead подтверждает сроки</td><td>2 ч → 10 мин</td></tr>
+<tr class="c2"><td>черновик CEO</td><td>агент готовит</td><td>три цифры с пометкой</td><td>Надя читает</td><td>1,5 ч → 20 мин</td></tr>
+<tr class="c3"><td>решение и отправка</td><td>человек</td><td>–</td><td>«да» и отправка руками</td><td>к 10:00 вместо 15:00</td></tr></table>
+<div class="lg"><span style="--c:var(--acc)">агент сам</span><span style="--c:var(--vio)">агент готовит человеку</span><span style="--c:var(--ora)">делает человек</span></div><p class="ft mono">пример · ACME Labs, учебный кейс Дениса Смирнова, цифры – оценка</p></div></body></html>
