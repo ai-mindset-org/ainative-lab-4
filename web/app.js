@@ -611,7 +611,7 @@
     if (zn) { const atEnd = S.phase === 'done'; const t = atEnd && LOCKED_ST.length ? `стадия ${LOCKED_ST[0].n} · закрыта` : 'дальше ›'; if (zn.firstChild.textContent !== t) { zn.firstChild.textContent = t; zn.classList.toggle('lockz', atEnd && !!LOCKED_ST.length); } }
     const ph = META.phases[cur];
     if (renderPhases.last !== S.phase) { renderPhases.last = S.phase; if (X().phase) X().phase(S.phase); }
-    document.getElementById('phaseLabel').textContent = S.phase === 'done' ? (LOCKED_ST.length ? `стадия ${LOCKED_ST[0].n - 1} собрана · дальше закрыто` : 'готово · харнес собран') : ph ? `${ph.id.slice(1)} · ${ph.title}` : '00 · пустая папка';
+    document.getElementById('phaseLabel').textContent = S.phase === 'done' ? (LOCKED_ST.length ? `стадии 1–${LOCKED_ST[0].n - 1} собраны` : 'готово · харнес собран') : ph ? `${ph.id.slice(1)} · ${ph.title}` : '00 · пустая папка';
     document.querySelector('#bar i').style.width = `${Math.min(100, progress * 100)}%`;
   }
   function renderNarr() {
@@ -1827,7 +1827,7 @@
     if ($('inStages')) $('inStages').addEventListener('click', go);
     A4.bindStageCard();
     const st = A4.STAGES[cur - 1];
-    $('stageTag').textContent = L2 ? `· стадия ${cur} · ${st.name} · предпросмотр, откроется ${st.when}` : `· стадия 1 · ${A4.STAGES[0].name}`;
+    $('stageTag').textContent = L2 ? `· стадия ${cur} · ${st.name} · предпросмотр, откроется ${st.when}` : `· стадии 1–4 · одна папка`;
     document.body.classList.toggle('st-lanes', !!L2 || A4.isOpen(3));
     document.body.classList.add(`stage-${cur}`);
     $('stepanBox').innerHTML = A4.stepanHtml();

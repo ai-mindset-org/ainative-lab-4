@@ -20,10 +20,10 @@
   ];
   const layerOf = (p) => { const top = String(p).split('/')[0]; return LY.find((l) => l.dirs.includes(top)) || null; };
   const WK = [
-    { n: 1, t: '1 · мир', when: '30.11–05.12', what: 'контекст, задача, первый запуск', st: 1, c: 'blue', tag: 'сейчас' },
-    { n: 2, t: '2 · я', when: '07–12.12', what: 'навыки, проверки, гейты', st: 2, c: 'violet', tag: 'превью сегодня', href: '?layer=2' },
+    { n: 1, t: '1 · мир', when: '30.11–05.12', what: 'контекст, задача, первый запуск', st: 1, c: 'blue' },
+    { n: 2, t: '2 · я', when: '07–12.12', what: 'навыки, проверки, гейты', st: 2, c: 'violet', tag: 'проиграть', href: '?layer=2' },
     { n: 3, t: '3 · компания', when: '14–19.12', what: 'общий контекст, полосы агентов', st: 3, c: 'green' },
-    { n: 4, t: 'Demo Day', when: '21.12', what: 'было · план · факт', st: 4, c: 'orange', href: '?layer=3', tag: 'превью' },
+    { n: 4, t: 'Demo Day', when: '21.12', what: 'было · план · факт', st: 4, c: 'orange', href: '?layer=3', tag: 'проиграть' },
   ];
 
   // ---------- panel «05 · из чего собрана папка» ----------
@@ -64,7 +64,7 @@
     });
     $('lyCount').textContent = `${fs.length} файлов`;
     const ph = (H.meta().phases || []).find((p) => p.id === S.phase);
-    $('lyNow').innerHTML = S.phase === 'done' ? 'стадия 1 собрана: все пять слоёв на месте'
+    $('lyNow').innerHTML = S.phase === 'done' ? 'стадии 1–4 собраны: все пять слоёв на месте'
       : ph ? `фаза ${esc(ph.id.slice(1))} пишет в ${[...now].map((n) => `<b class="c-${LY[n - 1].c}">${esc(LY[n - 1].k)}</b>`).join(' и ') || 'папку'}` : 'пустая папка: слои заполняются по фазам';
   }
   setInterval(paint, 400); paint();

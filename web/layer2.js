@@ -247,7 +247,7 @@
     <p>папка недели 1 начинает работать без чата: повторяемая работа становится навыком, у результата появляется проверка, у отправки – гейт. слои те же пять, растут правила, навыки и замер. пример – тот же отчёт ACME Labs для CEO.</p>
     <ol class="l2-chain l2-chain5">${STEPS.map((s, i) => `<li><b>${i + 1} ${esc(s.k)}</b><small>${esc(s.c)}</small></li>`).join('')}</ol>
     <dl class="l2-ev"><dt>навык</dt><dd><code>skills/report-draft</code> – черновик: три цифры, риски и решение для CEO</dd><dt>проверка</dt><dd><code>evals/{eval} report rubric.md</code> – пять пунктов по 2 балла, от 8 из 10 черновик идёт человеку; прогон критика 07.12: 9/10</dd><dt>гейт</dt><dd><code>gates/{gate} owner sends report.md</code> – отправляет только владелец процесса после «да»</dd></dl>
-    <p class="l2-then">сегодня, ср 02.12: зачем рождаются гейты. ср 09.12: прогон личного контура и эвалы с Виталием Клебаном</p>
+    <p class="l2-then">ср 02.12: зачем рождаются гейты. ср 09.12: агент под контролем с Дмитрием Буйкиным, шесть проверок до записи</p>
     <div class="l2-calls"><i>полосы · стадия 3</i>${LANES.map((b) => `<span><b>${esc(b.name)}</b> · ${esc(b.kind)}</span>`).join('')}</div>
     <p class="l2-then">«процесс как продукт, у продукта есть owner» – Степан Гершуни, лекция 30.11</p>
     <div class="l2-in-go"><button type="button" class="l2-go" id="l2InPlay">▶ проиграть · 40 с</button><button type="button" id="l2InSteps">по слоям →</button></div>

@@ -1,6 +1,6 @@
 /* AIN4 harness v2 · five stages of Stepan Gershuni as layers of the harness (lecture 1, 30.11, part 2, slides 13–35)
  * loads before app.js: window.AIN4 = { STAGES, open, theme, vox, ... }
- * stage = level of the scale «Пять уровней AI-native компании». stage 1 is open, the rest open one after another:
+ * stage = level of the scale «Пять уровней AI-native компании». stages 1–4 are open since Demo Day (21.12), stage 5 starts after the lab:
  *   ?open=N in the address (1…5) or OPEN_DEFAULT below; the manifest marks every phase with its stage.
  * also here: theme (dark by default, light by the button, remembered), the voxel helper (still at rest, moves only under the cursor),
  * the stage rail, the card of a closed stage, the right-hand dossier (Stepan on the scales, cases, open materials, naming) and the naming check.
@@ -52,22 +52,22 @@
   // common: what is shared in the company at this level (slide «Уровень определяется тем, что в компании общее»)
   const STAGES = [
     { n: 1, pv: 'карточка процесса по плагину Степана · папка из пяти слоёв · первый запуск', skill: 'плагин Степана Гершуни process-baseline: 20 минут разговора с агентом, страница результата и карточка процесса; агент Codex делает первый запуск по карточке задачи', gate: 'каждая цифра с пометкой «измерено» или «оценка»; источники только на чтение; отправляет человек', name: 'личные инструменты', common: 'подписка', week: 'неделя 1 · мир', when: '30.11–05.12', c: 'blue',
-      now: 'идёт сейчас: задача и её контекст. личный сетап, компания и уровень, сырьё, карточка задачи и первый запуск, карточка процесса из домашки Степана, карта из пяти полей, тройки субботы.',
+      now: 'неделя 1: задача и её контекст. личный сетап, компания и уровень, сырьё, карточка задачи и первый запуск, карточка процесса из домашки Степана, карта из пяти полей, тройки субботы.',
       folders: 'company.md · AGENTS.md · context/ · raw/ · notes/ · tasks/ · runs/ · processes/ · people/' },
-    { n: 2, pv: 'скиллы collect-inputs и reconcile · гейт: сверка до черновика', skill: 'четыре скилла полос: collect-inputs (входы недели), reconcile (сверка с целью и прошлыми решениями), report-draft (черновик), report-critic (проверка автора)', gate: 'reconcile до черновика: факт без строки во входах становится пробелом; hard gates Дениса G1–G4 записаны правилами', name: 'навыки команды', common: 'подписка + навыки', week: 'неделя 2 · я', when: '07–12.12', c: 'violet', preview: '?layer=2', today: 'превью сегодня · проверки и гейты',
-      now: 'откроется 07.12: личный контекстный слой, правила и гейты, четыре скилла и подключения. лекция Степана 07.12 «шесть слоёв личной AI-системы», практика Дениса 08.12 «скиллы, проекты и личный digital brain», воркшоп 09.12 «прогон личного контура и эвалы» с Виталием Клебаном, пт 11.12 гость Даниил Кравцов.',
+    { n: 2, pv: 'скиллы collect-inputs и reconcile · гейт: сверка до черновика', skill: 'четыре скилла полос: collect-inputs (входы недели), reconcile (сверка с целью и прошлыми решениями), report-draft (черновик), report-critic (проверка автора)', gate: 'reconcile до черновика: факт без строки во входах становится пробелом; hard gates Дениса G1–G4 записаны правилами', name: 'навыки команды', common: 'подписка + навыки', week: 'неделя 2 · я', when: '07–12.12', c: 'violet', preview: '?layer=2',
+      now: 'неделя 2: личный контекстный слой, правила и гейты, четыре скилла и подключения. лекция Степана 07.12 «шесть слоёв AI-native компании», практика Дениса 08.12 «личный контур и скилл», воркшоп 09.12 «агент под контролем» с Дмитрием Буйкиным, разбор 12.12 «эталон до сборки».',
       folders: 'rules/ · gates/ · skills/ · tools/' },
     { n: 3, pv: 'полосы агентов на общем контексте · одни файлы на всех', skill: 'сборщик, сверщик, автор и критик в своих полосах читают один контекст компании: company.md, context/, решения', gate: 'критик проверяет автора до человека; Надя Орлова говорит «да» в одной точке; сроки и доступы подтверждает Engineering Lead', name: 'общий контекст', common: 'подписка + навыки + контекст', week: 'неделя 3 · компания', when: '14–19.12', c: 'green',
-      now: 'откроется 14.12: контекстный слой команды, полосы агентов читают одни файлы. лекция Степана «компания: аудит процессов и OrgBrain», практика Дениса «OrgBrain на команду», ср 16.12 воркшоп с Дмитрием Буйкиным «guardrails, эвалы и петли с экспертами», пт 18.12 гость Владимир Гусев.',
+      now: 'неделя 3: контекстный слой команды, полосы агентов читают одни файлы. лекция Степана 14.12 «один процесс за 90 дней», практика Дениса 15.12 «проверки и петля улучшения», показ кураторов 16.12, гости Даниил Кравцов 17.12 «one-prompt company» и Владимир Гусев 18.12 «BB как рабочая OS».',
       folders: 'полосы: сборщик · сверщик · автор · критик' },
     { n: 4, pv: 'evals TC-01…05 · журнал · дашборд «было, план, факт»', skill: 'рутина по понедельникам и прогон кейсов TC-01…TC-05: обычная неделя, риск, неполные входы, конфликт, чувствительные данные', gate: 'отчёт уходит CEO только после критика и «да» человека; исправленная ошибка становится правилом для всех агентов; цифра эффекта со ссылкой на журнал', name: 'замкнутые циклы решений', common: '+ решения', week: 'неделя 3 → Demo Day', when: '16–21.12', c: 'orange', preview: '?layer=3',
-      now: 'собирается с 16.12 (проверки с Дмитрием Буйкиным) и показывается на Demo Day 21.12: решение возвращается в процесс, исправленная ошибка становится правилом для всех агентов. журнал запусков, рутина, дашборд «было, план, факт», один процесс с результатом в деньгах.',
+      now: 'к Demo Day 21.12: решение возвращается в процесс, исправленная ошибка становится правилом для всех агентов. журнал запусков, рутина, дашборд «было, план, факт», одна правка за цикл на тех же сценариях, один процесс с цифрой до и после.',
       folders: 'evals/ · logs/ · routines/ · dashboards/' },
     { n: 5, pv: 'система предлагает правку процесса, owner принимает', skill: 'петля цель → результат → правка: система сравнивает «было, ожидали, подтверждено» и предлагает поменять процесс', gate: 'правку принимает owner процесса; план 30 и 90 дней с владельцем на Demo Day', name: 'компания, которая улучшает себя', common: '+ улучшение', week: 'после лабы', when: '2027', c: 'ink',
       now: 'после лабы: система сама предлагает правку, человек принимает. в примере Степана пятница: «было, ожидали, подтверждено» стоят рядом. на Demo Day – план 30 и 90 дней с владельцем.',
       folders: 'петля: цель → результат → правка' },
   ];
-  const OPEN_DEFAULT = 1;
+  const OPEN_DEFAULT = 4;
   const asked = parseInt(qs.get('open'), 10);
   const layerStage = { 2: 2, team: 2, 3: 4, effect: 4 }[qs.get('layer')] || 0;
   // a layer page previews its stage on the finished build; the main page shows only the open stages
@@ -79,7 +79,7 @@
     return STAGES.map((s) => {
       const lk = !isOpen(s.n);
       return `<button type="button" class="stg c-${s.c}${lk ? ' lock' : ''}${s.n === active ? ' cur' : ''}" data-stage="${s.n}" title="${esc(`${s.n} · ${s.name} · ${s.week} ${s.when}`)}">`
-        + `<b><i>${s.n}</i>${esc(s.name)}</b><em class="pv">${esc(s.pv)}</em><small>${lk ? (s.today ? `<span class="lk" aria-hidden="true"></span>${esc(s.today)} →` : `<span class="lk" aria-hidden="true"></span>закрыто · ${esc(s.week)} ${esc(s.when)}`) : s.n === 1 ? `${esc(s.week)} · сейчас` : s.n === active ? `${esc(s.week)} · предпросмотр` : `${esc(s.week)} · открыто`}</small></button>`;
+        + `<b><i>${s.n}</i>${esc(s.name)}</b><em class="pv">${esc(s.pv)}</em><small>${lk ? (s.today ? `<span class="lk" aria-hidden="true"></span>${esc(s.today)} →` : `<span class="lk" aria-hidden="true"></span>закрыто · ${esc(s.week)} ${esc(s.when)}`) : s.n === active && s.n > unlocked ? `${esc(s.week)} · предпросмотр` : `${esc(s.week)} · открыто`}</small></button>`;
     }).join('');
   }
   function stageCard(n) {
@@ -91,7 +91,7 @@
       <p>${esc(s.now)}</p>
       <dl class="why"><dt>в компании общее</dt><dd>${esc(s.common)}</dd><dt>в папке</dt><dd>${esc(s.folders)}</dd><dt>скилл</dt><dd>${esc(s.skill)}</dd><dt>проверка · гейт</dt><dd>${esc(s.gate)}</dd>${prev && !isOpen(n) ? `<dt>откроется</dt><dd>после стадии ${prev.n} «${esc(prev.name)}»</dd>` : ''}</dl>
       <div class="sc-scale">${STAGES.map((x) => `<span class="c-${x.c}${x.n === n ? ' cur' : ''}${isOpen(x.n) ? '' : ' lock'}">${x.n}</span>`).join('')}</div>
-      <div class="st-ft">${s.preview ? `<a class="pagelink2" href="${s.preview}">предпросмотр →</a>` : ''}<span class="sp"></span><button type="button" class="go" data-close>${n === 1 ? 'к сборке →' : 'вернуться к стадии 1'}</button></div>`;
+      <div class="st-ft">${s.preview ? `<a class="pagelink2" href="${s.preview}">предпросмотр →</a>` : ''}<span class="sp"></span><button type="button" class="go" data-close>${isOpen(n) ? 'к сборке →' : 'вернуться к сборке'}</button></div>`;
     box.hidden = false;
     box.querySelector('[data-close]').focus();
   }
@@ -145,12 +145,28 @@
       <div class="d-case c-violet"><b>неделя AI-native компании · пример слайдов</b><dl class="d-dl">${WEEK.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl><small>четыре части: общий контекст с правами · агенты работают постоянно · к человеку идёт только решение · петля цель, результат, правка</small></div>
       <div class="d-case c-green"><b>10–15 человек</b><small>до уровня 4 за три недели реально – ответ Степана 30.11 (17:56)</small></div>`;
   }
-  // open materials of the lab: the ideas, no links (the lab's LMS holds the videos)
+  // materials handed out over three weeks: only what opens without a login (recordings and slides live in the lab's LMS)
+  const GAVE = [ // week · what stayed as a rule · open materials: name, address, what it is for
+    ['неделя 1 · мир', 'blue', ['агент = модель и обвязка, уровень видно по тому, что в компании общее', 'источники неизменны, проекции пересобираются', 'папка растёт из работы: нейминг ведёт агента, гейт держит качество', 'начни с одной роли или одного решения'], [
+      ['AI-Native Plugin', 'https://github.com/Gerstep/ai-native-plugin', 'карточка процесса за 20 минут разговора'],
+      ['ACME Labs', 'https://github.com/densmirnov/acme-labs', 'учебная компания трёх практик'],
+      ['валидатор карточки', 'https://densmirnov.github.io/acme-labs/', 'проверка карточки задачи в браузере'],
+      ['OpenAI Privacy Filter', 'https://openai.com/ru-RU/index/introducing-openai-privacy-filter/', 'убрать личное до отправки в модель'],
+      ['нейминг волта', 'https://github.com/ai-mindset-org/pos-sprint/blob/main/practice/naming-convention-vault-structure.md', 'имена, по которым агент находит файл'],
+      ['контур компании', 'https://ain4-infra.lab.aimindset.org/', 'машины, сервисы, владельцы']]],
+    ['неделя 2 · я', 'violet', ['сначала рука, потом инструкция, потом скилл', 'надёжность держат границы, код и журнал решений экспертов', 'дай цель, эталон и бюджет, инструкции без пользы убери'], [
+      ['Context Organizer', 'https://github.com/densmirnov/context-organizer', 'скилл: разложить свой контекст'],
+      ['конструктор контекстного слоя', 'https://densmirnov.com/aim/contextlayer/', 'собрать слой по вопросам']]],
+    ['неделя 3 · компания', 'green', ['частый процесс, низкая цена ошибки, цифра до старта, теневой режим', 'критерии до запуска, одна правка за цикл, те же сценарии', 'критичный запрет держи в коде', 'агенту нужны данные, действия и право взять задачу целиком', 'пространство остаётся, провайдеры меняются'], [
+      ['ACME Labs, третья практика', 'https://github.com/densmirnov/acme-labs', 'evals и внешний контур'],
+      ['Improvado', 'https://improvado.io/', 'данные компании для агента'],
+      ['ссылки Даниила Кравцова', 'https://dkravt.ai/links/site/', 'материалы гостевой встречи'],
+      ['BB', 'https://github.com/get-bb/bb', 'рабочая OS для агентов']]],
+  ];
   function materialsHtml() {
-    return `<div class="d-mat"><b>пререквизит практики 01.12</b><ul><li>Codex на компьютере</li><li>учебная папка</li><li>одна задача и один разрешённый источник</li></ul></div>
-      <div class="d-mat"><b>видео Дениса · идеи</b><ul><li>рабочая папка из пяти разделов: Context, Sources, Representations, Tasks, Runs</li><li>бизнес – фабрика контекста</li><li>карточка задачи из четырёх полей: кому и к какому моменту, в каком виде, источник, критерий проверки</li><li>критерий записывается до запуска</li><li>переносимость: тот же вход в другой модели, коннекторы к своим системам</li></ul></div>
-      <div class="d-mat"><b>домашка Степана · до среды 02.12</b><ul><li>один разговор с агентом, около 20 минут</li><li>контекст: системы, люди, уровень</li><li>карточка процесса: что может делать агент</li><li>цифры процесса сегодня, каждая «измерено» или «оценка»</li></ul></div>
-      <table class="d-t"><tr><th>день</th><th>форма</th><th>охват</th></tr><tr><td>вт 01.12</td><td>карточка задачи</td><td>один запуск</td></tr><tr><td>домашка</td><td>карточка процесса</td><td>один процесс</td></tr><tr><td>ср 02.12</td><td>карта из пяти полей</td><td>процесс в команде</td></tr></table>`;
+    return GAVE.map(([w, c, ideas, links]) => `<div class="d-mat"><b>${esc(w)}</b><ul>${ideas.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
+      <table class="d-t">${links.map(([n, u, d]) => `<tr><td><a href="${u}" target="_blank" rel="noopener noreferrer">${esc(n)} ↗</a></td><td>${esc(d)}</td></tr>`).join('')}</table>`).join('')
+      + `<p class="cap">всё по встречам, с местом в записи: <a href="https://turnover-ain4.lab.aimindset.org/" target="_blank" rel="noopener noreferrer">игра «Оборот» · AI-Native 4 ↗</a>. записи и слайды открываются в кабинете участника.</p>`;
   }
 
   // ---------- naming: the convention checked on the real list of files (the kit, or the folder opened in Local) ----------

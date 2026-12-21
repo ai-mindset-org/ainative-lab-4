@@ -222,8 +222,8 @@
     const ob = $('openBox'), ab = $('artsBox'); const x = X();
     if (ob && x.WEEKS) {
       const lock = '<span class="lk" aria-hidden="true"></span>';
-      ob.innerHTML = `<p class="d-lead">стадии харнеса открываются по неделям лабы: лекция Степана в понедельник, практика Дениса во вторник, воркшоп в среду, гость в пятницу, тройки в субботу.</p>
-        <ol class="opn">${x.WEEKS.map((w) => { const st = A4.STAGES[w.stage - 1] || {}; const open = A4.isOpen(w.stage); const guests = w.blocks.filter((b) => b.person && /гост|Клебан|Буйкин/.test(b.who + b.kind));
+      ob.innerHTML = `<p class="d-lead">стадии харнеса открывались по неделям лабы: лекция Степана в понедельник, практика Дениса во вторник, воркшоп в среду, гости и кураторы в четверг и пятницу, разбор в субботу.</p>
+        <ol class="opn">${x.WEEKS.map((w) => { const st = A4.STAGES[w.stage - 1] || {}; const open = A4.isOpen(w.stage); const guests = w.blocks.filter((b) => b.person && /гост|Буйкин/.test(b.who + b.kind));
           return `<li class="c-${w.c}${open ? '' : ' lock'}"><button type="button" class="opn-h" data-w="${w.n}"><b>${open ? '' : lock}${esc(w.when)}</b><span>${w.n < 4 ? `неделя ${w.n} · ${esc(w.name)}` : esc(w.name)} → стадия ${w.stage} · ${esc(st.name || '')}</span></button>
             <p>${esc(st.now || w.theme)}</p>
             ${w.skills.length ? `<div class="sk-l">${w.skills.map((id) => `<button type="button" class="sk" data-skill="${id}"><b>${esc(x.SK[id].title)}</b></button>`).join('')}</div>` : ''}

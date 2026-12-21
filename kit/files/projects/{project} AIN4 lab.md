@@ -13,7 +13,7 @@ url: https://ai-native.aimindset.org/
 | пн | лекция Степана Гершуни |
 | вт | практика Дениса Смирнова |
 | ср | воркшоп |
-| пт | открытый слот |
+| пт | гости и кураторы |
 | сб | office hours и тройки |
 
 Demo Day – пн 21.12: [[{project} demo day – 2026-12-21]].
@@ -23,7 +23,7 @@ Demo Day – пн 21.12: [[{project} demo day – 2026-12-21]].
 - [[{person} Denis Smirnov]] – практики по вторникам
 - [[{person} Alexander Povaliaev]] – воркшопы по средам, разборы по субботам
 - команда AI Mindset на воркшопе 02.12: [[{person} Alexander Vasiliev]], [[{person} Anca Stavenski]], [[{person} Mikhail Yatsenko]]
-- гости сред и пятниц: [[{person} Vitaly Kleban]] (ср 09.12), [[{person} Daniil Kravtsov]] (пт 11.12), [[{person} Dmitry Buykin]] (ср 16.12), [[{person} Vladimir Gusev]] (пт 18.12)
+- гости: [[{person} Dmitry Buykin]] (ср 09.12), [[{person} Daniil Kravtsov]] (чт 17.12), [[{person} Vladimir Gusev]] (пт 18.12)
 
 ## три недели в этой папке
 1. мир: компания, уровень, карточка и карта процесса
